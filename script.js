@@ -1,530 +1,481 @@
-const I18N = {
+const CURRENCIES = {
+    AOA: { rate: 1, fmt: (v) => `${Math.round(v).toLocaleString("pt-PT")} Kz` },
+    USD: { rate: 1 / 920, fmt: (v) => `US$ ${Math.max(1, Math.round(v)).toLocaleString("en-US")}` },
+    EUR: { rate: 1 / 1000, fmt: (v) => `€ ${Math.max(1, Math.round(v)).toLocaleString("pt-PT")}` },
+    BRL: { rate: 1 / 160, fmt: (v) => `R$ ${Math.max(5, Math.round(v)).toLocaleString("pt-BR")}` },
+};
+
+const TRANSLATIONS = {
     pt: {
-        pageTitle: "Vértice Barbearia | Cortes de Precisão & Barba em Luanda",
-        "brand.sub": "Barbearia · Luanda",
-        "nav.services": "Serviços",
-        "nav.barbers": "Barbeiros",
-        "nav.space": "Ambiente",
-        "nav.book": "Marcar Hora",
-        "header.cta": "Reservar",
-        "drawer.services": "Serviços & Preços",
-        "hero.pill": "Talatona, Luanda · Seg a Sáb, 08h30 – 20h00",
-        "hero.title": "Precisão na lâmina, <em>presença impecável.</em>",
-        "hero.lead": "Barbearia de assinatura para quem valoriza acabamento limpo, toalha quente e atendimento pontual — sem filas de espera. Escolhe o serviço e marca em 30 segundos pelo WhatsApp.",
-        "hero.ctaPrimary": "Marcar no WhatsApp",
-        "hero.ctaSecondary": "Ver preçário",
-        "hero.m1": "Avaliação média",
-        "hero.m2": "Cortes desde",
-        "hero.m3": "Espera com hora",
-        "stage.pick": "Escolher",
+        pageTitle: "Vértice Barbearia — Grooming Club · Luanda",
+        "brand.sub": "Grooming Club · Luanda",
+        "nav.services": "Menu",
+        "nav.barbers": "Mestres",
+        "nav.club": "O Clube",
+        "nav.book": "Marcar",
+        "header.cta": "Reservar Cadeira ↗",
+        "header.ctaMobile": "Reservar no WhatsApp",
+        "hero.status": "Talatona & Miramar · Ter–Dom 09h–21h",
+        "hero.title": '<span class="mask-line"><span class="mask-inner">A arte da lâmina,</span></span><span class="mask-line"><span class="mask-inner"><em>precisão em cada</em></span></span><span class="mask-line"><span class="mask-inner">detalhe do corte.</span></span>',
+        "hero.lead": "Um clube masculino desenhado para quem exige fade cirúrgico, toalha quente aromática e pontualidade absoluta — com marcação em 30 segundos no WhatsApp.",
+        "hero.ctaPrimary": "Reservar Cadeira",
+        "hero.ctaSecondary": "Montar Ritual",
+        "hero.scroll": "Scroll para explorar",
+        "stage.add": "Adicionar ao ritual",
         "stage.t0": "Fade",
         "stage.t1": "Barba",
-        "stage.t2": "Combo VIP",
-        "stage.t3": "Ritual Spa",
-        "strip.s1": "Lâminas esterilizadas a cada cliente",
-        "strip.s2": "Toalha quente & óleos aromáticos",
-        "strip.s3": "Café expresso & ambiente climatizado",
-        "strip.s4": "Pagamento Multicaixa ou Cash",
-        "services.eyebrow": "Preçário transparente",
-        "services.title": "Serviços pensados ao <em>milímetro.</em>",
-        "services.sub": "Toca em qualquer serviço para o adicionar à tua marcação. O valor total atualiza automaticamente.",
-        "filter.all": "Todos",
-        "filter.hair": "Cabelo",
-        "filter.beard": "Barba",
-        "filter.combo": "Combos VIP",
-        "team.eyebrow": "Mestres da casa",
-        "team.title": "Escolhe o teu <em>barbeiro.</em>",
-        "team.sub": "Profissionais experientes em cortes afro, fades geométricos, tesoura clássica e barba terapia.",
-        "team.b1Role": "Fundador & Master Barber",
-        "team.b1Desc": "Especialista em skin fade, linhas precisas e visagismo executivo.",
-        "team.b1Cta": "Marcar com Mateus →",
-        "team.b2Role": "Barbeiro Sénior",
-        "team.b2Desc": "Referência em barba terapia com toalha quente e cortes clássicos à tesoura.",
-        "team.b2Cta": "Marcar com Daniel →",
-        "team.b3Role": "Especialista em Degradê",
-        "team.b3Desc": "Taper fade, desenhos subtis, pigmentação natural e cuidado capilar.",
-        "team.b3Cta": "Marcar com Bruno →",
-        "gallery.eyebrow": "O espaço",
-        "gallery.title": "Um refúgio masculino no <em>coração de Talatona.</em>",
-        "gallery.sub": "Cadeiras clássicas, música escolhida a dedo e o cuidado de um clube privado.",
-        "gallery.c1": "Lounge climatizado · Talatona",
-        "gallery.c2": "Ritual toalha quente",
-        "gallery.c3": "Acabamento editorial",
-        "book.eyebrow": "Marcação direta",
-        "book.title": "Reserva a tua cadeira <em>sem telefonemas.</em>",
-        "book.copy": "Seleciona os serviços, escolhe o horário que te dá jeito e envia o pedido pronto no WhatsApp. Confirmamos em minutos.",
-        "book.selectedTitle": "Serviços escolhidos",
-        "book.clear": "Limpar",
-        "book.duration": "Tempo estimado",
-        "book.total": "Total estimado",
-        "book.hours": "Seg–Sex: 08h30–20h00 · Sáb: 08h00–19h00",
-        "form.name": "O teu nome",
-        "form.namePh": "Ex.: João Manuel",
-        "form.barber": "Barbeiro preferido",
+        "stage.t2": "Executivo",
+        "stage.t3": "Ritual VIP",
+        "marquee.text": "<span>FADE NAVALHADO DE PRECISÃO</span><i>✦</i><span>TOALHA QUENTE &amp; ÓLEO DE ARGÃO</span><i>✦</i><span>CAFÉ EXPRESSO DE CORTESIA</span><i>✦</i><span>HORA MARCADA SEM ESPERA</span><i>✦</i>",
+        "menu.eyebrow": "Carta de Rituais · Seleção Direta",
+        "menu.title": "Seleciona os serviços,<br><em>vê o total ao segundo.</em>",
+        "menu.lead": "Toca em qualquer ritual para adicionar ou remover da tua marcação. O resumo vai pronto para o WhatsApp.",
+        "summary.selected": "Ritual selecionado",
+        "summary.total": "Total estimado",
+        "summary.cta": "Confirmar no WhatsApp →",
+        "manifesto.lines": '<span>SEM PRESSA.</span><span class="serif-line">Lâmina cirúrgica.</span><span>PRESENÇA IMPECÁVEL.</span>',
+        "barbers.eyebrow": "Equipa Residente",
+        "barbers.title": "Escolhe o teu <em>Master Barber.</em>",
+        "barbers.lead": "Clica num especialista para o pré-selecionar automaticamente na tua reserva.",
+        "club.eyebrow": "O Espaço · Talatona",
+        "club.title": "Mais do que um corte.<br><em>A tua pausa da semana.</em>",
+        "club.p1": "Poltronas em pele italiana, iluminação quente, jazz suave e espresso moído na hora. Cada marcação tem tempo reservado sem filas nem ruído.",
+        "club.m1": "Avaliação clientes",
+        "club.m2": "Tempo de espera",
+        "club.m3": "Esterilizado",
+        "book.eyebrow": "Reserva Direta · WhatsApp",
+        "book.title": "Garante a tua cadeira <em>em segundos.</em>",
+        "book.lead": "O teu ritual e total já estão calculados. Escolhe dia, hora e barbeiro para abrir a confirmação pronta no WhatsApp.",
+        "ticket.label": "RESUMO DO RITUAL",
+        "form.kicker": "MARCAÇÃO VIP",
+        "form.heading": "Os teus dados",
+        "form.nameLabel": "O teu nome",
+        "form.namePlaceholder": "Ex.: Carlos Manuel",
+        "form.barberLabel": "Master Barber",
         "form.anyBarber": "Qualquer disponível",
-        "form.day": "Dia pretendido",
-        "form.d0": "Hoje",
-        "form.d1": "Amanhã",
-        "form.d2": "Sexta-feira",
-        "form.d3": "Sábado",
-        "form.d4": "Próxima semana",
-        "form.time": "Horário preferido",
-        "form.notes": "Observação (opcional)",
-        "form.notesPh": "Ex.: Degradê baixo, barba alinhada...",
+        "form.dayLabel": "Dia preferido",
+        "form.today": "Hoje",
+        "form.tomorrow": "Amanhã",
+        "form.friday": "Sexta-feira",
+        "form.saturday": "Sábado",
+        "form.timeLabel": "Horário preferido",
         "form.submit": "Confirmar Marcação no WhatsApp",
-        "footer.by": "Demo criada por",
-        btnAdd: "+ Selecionar",
-        btnSelected: "✓ Selecionado",
-        emptySelection: "Nenhum serviço selecionado — escolhe acima ou envia consulta geral.",
-        errName: "Por favor, indica o teu nome para confirmar a marcação.",
-        okWa: "A abrir o WhatsApp com a tua marcação pronta...",
-        waIntro: "Olá Vértice Barbearia! Gostaria de confirmar uma marcação:",
-        waClient: "Cliente",
+        "footer.credit": 'Demo interativa por <a href="https://clutchjcs26.github.io/portfolio/" target="_blank" rel="noopener noreferrer">Clutch.jcs Solutions</a>',
+        svcSingular: "serviço",
+        svcPlural: "serviços",
+        toastAdded: "adicionado ao ritual",
+        toastBarber: "selecionado para a reserva",
+        errName: "Indica o teu nome para confirmar a marcação.",
+        errEmpty: "Seleciona pelo menos 1 serviço na carta acima.",
+        okWa: "A abrir o WhatsApp com o teu ritual pronto...",
+        waHead: "Olá Vértice Barbearia! Quero confirmar esta marcação:",
+        waName: "Cliente",
         waBarber: "Barbeiro",
-        waWhen: "Dia / Hora",
-        waAt: "às",
-        waServices: "Serviços:",
-        waTbd: "• A definir no atendimento",
+        waWhen: "Horário",
+        waItems: "Ritual",
         waTotal: "Total estimado",
-        waNotes: "Observação",
     },
     en: {
-        pageTitle: "Vértice Barbershop | Precision Cuts & Grooming in Luanda",
-        "brand.sub": "Barbershop · Luanda",
-        "nav.services": "Services",
-        "nav.barbers": "Barbers",
-        "nav.space": "Space",
-        "nav.book": "Book Now",
-        "header.cta": "Book",
-        "drawer.services": "Services & Prices",
-        "hero.pill": "Talatona, Luanda · Mon to Sat, 08:30 – 20:00",
-        "hero.title": "Razor precision, <em>unmistakable presence.</em>",
-        "hero.lead": "A signature barbershop for men who value sharp lineups, hot-towel rituals, and punctual service — zero waiting lines. Pick your services and book in 30 seconds on WhatsApp.",
-        "hero.ctaPrimary": "Book on WhatsApp",
-        "hero.ctaSecondary": "View price list",
-        "hero.m1": "Average rating",
-        "hero.m2": "Cuts from",
-        "hero.m3": "Wait with booking",
-        "stage.pick": "Select",
+        pageTitle: "Vértice Barbershop — Gentlemen's Grooming Club",
+        "brand.sub": "Grooming Club · Luanda",
+        "nav.services": "Menu",
+        "nav.barbers": "Masters",
+        "nav.club": "The Club",
+        "nav.book": "Book",
+        "header.cta": "Reserve Chair ↗",
+        "header.ctaMobile": "Book on WhatsApp",
+        "hero.status": "Talatona & Miramar · Tue–Sun 09:00–21:00",
+        "hero.title": '<span class="mask-line"><span class="mask-inner">The craft of steel,</span></span><span class="mask-line"><span class="mask-inner"><em>precision in every</em></span></span><span class="mask-line"><span class="mask-inner">millimeter cut.</span></span>',
+        "hero.lead": "A private gentlemen's grooming club built for sharp skin fades, aromatic hot-towel rituals, and zero waiting — bookable in 30 seconds via WhatsApp.",
+        "hero.ctaPrimary": "Reserve Chair",
+        "hero.ctaSecondary": "Build Ritual",
+        "hero.scroll": "Scroll to explore",
+        "stage.add": "Add to ritual",
         "stage.t0": "Fade",
         "stage.t1": "Beard",
-        "stage.t2": "VIP Combo",
-        "stage.t3": "Spa Ritual",
-        "strip.s1": "Sterilized blades for every guest",
-        "strip.s2": "Hot towel & botanical beard oils",
-        "strip.s3": "Espresso bar & air-conditioned lounge",
-        "strip.s4": "Multicaixa card or Cash",
-        "services.eyebrow": "Transparent menu",
-        "services.title": "Grooming crafted to the <em>millimeter.</em>",
-        "services.sub": "Tap any service to add it to your booking. Your estimated total updates live.",
-        "filter.all": "All",
-        "filter.hair": "Hair",
-        "filter.beard": "Beard",
-        "filter.combo": "VIP Combos",
-        "team.eyebrow": "Master barbers",
-        "team.title": "Choose your <em>barber.</em>",
-        "team.sub": "Experienced specialists in skin fades, textured cuts, classic scissors, and hot-towel beard care.",
-        "team.b1Role": "Founder & Master Barber",
-        "team.b1Desc": "Specialist in razor skin fades, crisp lineups, and executive styling.",
-        "team.b1Cta": "Book with Mateus →",
-        "team.b2Role": "Senior Barber",
-        "team.b2Desc": "Known for hot-towel beard therapy and classic scissor cuts.",
-        "team.b2Cta": "Book with Daniel →",
-        "team.b3Role": "Fade Specialist",
-        "team.b3Desc": "Taper fades, subtle detailing, natural enhancement, and scalp care.",
-        "team.b3Cta": "Book with Bruno →",
-        "gallery.eyebrow": "The lounge",
-        "gallery.title": "A modern men's club in the <em>heart of Talatona.</em>",
-        "gallery.sub": "Classic chairs, curated playlists, and unhurried private-club hospitality.",
-        "gallery.c1": "Air-conditioned lounge · Talatona",
-        "gallery.c2": "Hot-towel ritual",
-        "gallery.c3": "Editorial finish",
-        "book.eyebrow": "Direct booking",
-        "book.title": "Reserve your chair <em>without phone calls.</em>",
-        "book.copy": "Choose your services, pick your preferred time, and send your ready-made booking via WhatsApp. Confirmed in minutes.",
-        "book.selectedTitle": "Selected services",
-        "book.clear": "Clear",
-        "book.duration": "Estimated time",
-        "book.total": "Estimated total",
-        "book.hours": "Mon–Fri: 08:30–20:00 · Sat: 08:00–19:00",
-        "form.name": "Your name",
-        "form.namePh": "e.g., João Manuel",
-        "form.barber": "Preferred barber",
-        "form.anyBarber": "First available",
-        "form.day": "Preferred day",
-        "form.d0": "Today",
-        "form.d1": "Tomorrow",
-        "form.d2": "Friday",
-        "form.d3": "Saturday",
-        "form.d4": "Next week",
-        "form.time": "Preferred time",
-        "form.notes": "Notes (optional)",
-        "form.notesPh": "e.g., Low fade, sharp beard line...",
+        "stage.t2": "Executive",
+        "stage.t3": "VIP Ritual",
+        "marquee.text": "<span>SURGICAL RAZOR FADE</span><i>✦</i><span>HOT TOWEL &amp; ARGAN OIL</span><i>✦</i><span>COMPLIMENTARY ESPRESSO</span><i>✦</i><span>ZERO-WAIT APPOINTMENTS</span><i>✦</i>",
+        "menu.eyebrow": "Ritual Ledger · Live Selection",
+        "menu.title": "Select your services,<br><em>see the total live.</em>",
+        "menu.lead": "Tap any ritual to add or remove it from your booking. Your summary opens ready to send on WhatsApp.",
+        "summary.selected": "Selected ritual",
+        "summary.total": "Estimated total",
+        "summary.cta": "Confirm on WhatsApp →",
+        "manifesto.lines": '<span>NO RUSH.</span><span class="serif-line">Surgical precision.</span><span>UNMISTAKABLE PRESENCE.</span>',
+        "barbers.eyebrow": "Resident Craftsmen",
+        "barbers.title": "Choose your <em>Master Barber.</em>",
+        "barbers.lead": "Tap a specialist below to pre-select them automatically for your appointment.",
+        "club.eyebrow": "The Club · Talatona",
+        "club.title": "More than a haircut.<br><em>Your weekly reset.</em>",
+        "club.p1": "Italian leather chairs, warm lighting, low-fi jazz, and freshly pulled espresso. Every slot is reserved with zero queues and zero noise.",
+        "club.m1": "Client rating",
+        "club.m2": "Wait time",
+        "club.m3": "Sterilized tools",
+        "book.eyebrow": "Direct Booking · WhatsApp",
+        "book.title": "Lock your chair <em>in seconds.</em>",
+        "book.lead": "Your ritual and estimated total are ready. Pick your preferred barber, day, and time to confirm directly on WhatsApp.",
+        "ticket.label": "RITUAL SUMMARY",
+        "form.kicker": "VIP BOOKING",
+        "form.heading": "Your details",
+        "form.nameLabel": "Your name",
+        "form.namePlaceholder": "e.g., David Silva",
+        "form.barberLabel": "Master Barber",
+        "form.anyBarber": "Any available",
+        "form.dayLabel": "Preferred day",
+        "form.today": "Today",
+        "form.tomorrow": "Tomorrow",
+        "form.friday": "Friday",
+        "form.saturday": "Saturday",
+        "form.timeLabel": "Preferred time",
         "form.submit": "Confirm Booking on WhatsApp",
-        "footer.by": "Demo created by",
-        btnAdd: "+ Select",
-        btnSelected: "✓ Selected",
-        emptySelection: "No services selected — pick one above or send a general inquiry.",
-        errName: "Please enter your name to confirm the appointment.",
+        "footer.credit": 'Interactive demo by <a href="https://clutchjcs26.github.io/portfolio/" target="_blank" rel="noopener noreferrer">Clutch.jcs Solutions</a>',
+        svcSingular: "service",
+        svcPlural: "services",
+        toastAdded: "added to your ritual",
+        toastBarber: "selected for your booking",
+        errName: "Please enter your name to confirm your appointment.",
+        errEmpty: "Select at least 1 service from the ledger above.",
         okWa: "Opening WhatsApp with your booking ready...",
-        waIntro: "Hi Vértice Barbershop! I would like to confirm an appointment:",
-        waClient: "Client",
+        waHead: "Hi Vértice Barbershop! I'd like to confirm this booking:",
+        waName: "Client",
         waBarber: "Barber",
-        waWhen: "Day / Time",
-        waAt: "at",
-        waServices: "Services:",
-        waTbd: "• To be decided on arrival",
+        waWhen: "Slot",
+        waItems: "Ritual",
         waTotal: "Estimated total",
-        waNotes: "Notes",
     },
 };
 
+const HERO_UNIVERSES = [
+    { id: "fade", word: "PRECISÃO", edge: "#0b0907", center: "#3c2714", accent: "#d4af68", glow: "rgba(212,175,104,0.34)", priceAoa: 6500, dur: "40 min", img: "https://images.unsplash.com/photo-1621605815971-fbc98d665033?auto=format&fit=crop&w=1200&q=82", pt: { idx: "01 / 04 — ASSINATURA", tag: "Mais pedido", title: "Fade Navalhado", desc: "Degradê limpo na navalha, contorno cirúrgico e finalização com pomada mate." }, en: { idx: "01 / 04 — SIGNATURE", tag: "Most requested", title: "Razor Skin Fade", desc: "Clean razor fade, sharp contours, and refined matte styling." } },
+    { id: "barba", word: "TERAPIA", edge: "#100907", center: "#4a2417", accent: "#d9895b", glow: "rgba(217,137,91,0.34)", priceAoa: 5000, dur: "30 min", img: "https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=1200&q=82", pt: { idx: "02 / 04 — RITUAL", tag: "Toalha quente", title: "Barba Terapia", desc: "Toalha quente aromática, navalha de precisão e hidratação com óleo de argão." }, en: { idx: "02 / 04 — RITUAL", tag: "Hot towel", title: "Beard Therapy", desc: "Aromatic hot towel, straight-razor sculpt, and argan oil conditioning." } },
+    { id: "combo-exec", word: "EXECUTIVO", edge: "#0c0a08", center: "#362b1b", accent: "#e5c37f", glow: "rgba(229,195,127,0.34)", priceAoa: 10500, dur: "65 min", img: "https://images.unsplash.com/photo-1585747860715-2ba37e788b70?auto=format&fit=crop&w=1200&q=82", pt: { idx: "03 / 04 — COMBO", tag: "Melhor valor", title: "Combo Executivo", desc: "Fade navalhado + barba terapia + lavagem capilar revigorante num só ritual." }, en: { idx: "03 / 04 — COMBO", tag: "Best value", title: "Executive Combo", desc: "Razor skin fade + hot-towel beard therapy + wash in one seamless session." } },
+    { id: "combo-vip", word: "VÉRTICE", edge: "#070d0a", center: "#1a3428", accent: "#8fc4a0", glow: "rgba(143,196,160,0.32)", priceAoa: 14500, dur: "85 min", img: "https://images.unsplash.com/photo-1517832606299-7ae9b720a186?auto=format&fit=crop&w=1200&q=82", pt: { idx: "04 / 04 — CLUBE VIP", tag: "Experiência total", title: "Ritual Vértice VIP", desc: "Corte + barba terapia + máscara facial purificante + café expresso artesanal." }, en: { idx: "04 / 04 — VIP CLUB", tag: "Full experience", title: "Vértice VIP Ritual", desc: "Cut + beard therapy + purifying black mask + artisanal espresso." } },
+];
+
 const SERVICES = [
-    { id: "fade", cat: "cabelo", price: 6500, duration: 40, pt: { catLabel: "Cabelo", name: "Fade Navalhado", desc: "Degradê limpo na navalha, contorno geométrico e finalização mate." }, en: { catLabel: "Hair", name: "Razor Skin Fade", desc: "Seamless razor fade, crisp geometric lineup, and matte styling finish." } },
-    { id: "social", cat: "cabelo", price: 5500, duration: 35, pt: { catLabel: "Cabelo", name: "Corte Clássico / Executivo", desc: "Corte à tesoura e máquina adaptado ao formato do rosto." }, en: { catLabel: "Hair", name: "Classic / Executive Cut", desc: "Tailored scissor and clipper cut shaped to your features." } },
-    { id: "contorno", cat: "cabelo", price: 3500, duration: 20, pt: { catLabel: "Cabelo", name: "Acabamento & Contorno", desc: "Limpeza rápida de linhas, nuca e perfil para manter o corte impecável." }, en: { catLabel: "Hair", name: "Lineup & Edge Finish", desc: "Quick hairline, nape, and profile cleanup to keep your cut fresh." } },
-    { id: "barba", cat: "barba", price: 5000, duration: 30, pt: { catLabel: "Barba", name: "Barba Terapia (Toalha Quente)", desc: "Modelagem na navalha, vapor de toalha quente, óleo nutritivo e pós-barba." }, en: { catLabel: "Beard", name: "Hot-Towel Beard Therapy", desc: "Razor sculpting, aromatic hot towel steam, nourishing oil, and balm." } },
-    { id: "barba-express", cat: "barba", price: 3500, duration: 20, pt: { catLabel: "Barba", name: "Barba Express", desc: "Alinhamento rápido com máquina e acabamento limpo na navalha." }, en: { catLabel: "Beard", name: "Express Beard Trim", desc: "Fast clipper shaping with crisp straight-razor edges." } },
-    { id: "combo-exec", cat: "combo", price: 10500, duration: 65, pt: { catLabel: "Combo VIP", name: "Combo Executivo (Fade + Barba)", desc: "Corte de assinatura + barba terapia completa com lavagem relaxante." }, en: { catLabel: "VIP Combo", name: "Executive Combo (Fade + Beard)", desc: "Signature fade + full hot-towel beard therapy with relaxing wash." } },
-    { id: "combo-vip", cat: "combo", price: 14500, duration: 85, pt: { catLabel: "Combo VIP", name: "Ritual Vértice Completo", desc: "Corte + barba terapia + máscara facial purificante + massagem capilar." }, en: { catLabel: "VIP Combo", name: "Full Vértice Ritual", desc: "Haircut + beard therapy + purifying facial mask + scalp massage." } },
-    { id: "sobrancelha", cat: "barba", price: 2000, duration: 15, pt: { catLabel: "Detalhes", name: "Design de Sobrancelha Masculina", desc: "Limpeza natural mantendo o traço masculino equilibrado." }, en: { catLabel: "Details", name: "Men's Brow Cleanup", desc: "Natural, subtle shaping keeping strong masculine proportions." } },
+    { id: "fade", num: "01", priceAoa: 6500, dur: "40 min", img: "https://images.unsplash.com/photo-1621605815971-fbc98d665033?auto=format&fit=crop&w=900&q=80", pt: { name: "Fade Navalhado", desc: "Degradê cirúrgico na navalha, contorno limpo e finalização mate." }, en: { name: "Razor Skin Fade", desc: "Surgical razor skin fade, crisp line-up, and matte finish." } },
+    { id: "barba", num: "02", priceAoa: 5000, dur: "30 min", img: "https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=900&q=80", pt: { name: "Barba Terapia", desc: "Toalha quente com eucalipto, alinhamento na navalha e óleo de argão." }, en: { name: "Hot-Towel Beard Therapy", desc: "Eucalyptus hot towel, straight-razor sculpt, and argan oil." } },
+    { id: "combo-exec", num: "03", priceAoa: 10500, dur: "65 min", img: "https://images.unsplash.com/photo-1585747860715-2ba37e788b70?auto=format&fit=crop&w=900&q=80", pt: { name: "Combo Executivo", desc: "Fade navalhado + barba terapia + lavagem capilar de cortesia." }, en: { name: "Executive Combo", desc: "Skin fade + hot-towel beard therapy + revitalizing wash." } },
+    { id: "combo-vip", num: "04", priceAoa: 14500, dur: "85 min", img: "https://images.unsplash.com/photo-1517832606299-7ae9b720a186?auto=format&fit=crop&w=900&q=80", pt: { name: "Ritual Vértice VIP", desc: "Corte + barba + máscara purificante + massagem craniana + expresso." }, en: { name: "Vértice VIP Ritual", desc: "Cut + beard + purifying mask + scalp massage + espresso." } },
+    { id: "sobrancelha", num: "05", priceAoa: 2500, dur: "15 min", img: "https://images.unsplash.com/photo-1595475884562-073c30d45670?auto=format&fit=crop&w=900&q=80", pt: { name: "Design de Sobrancelha", desc: "Limpeza natural e simetria masculina na navalha." }, en: { name: "Eyebrow Sculpt", desc: "Natural razor clean-up for balanced masculine framing." } },
+    { id: "camuflagem", num: "06", priceAoa: 7500, dur: "35 min", img: "https://images.unsplash.com/photo-1621605815971-fbc98d665033?auto=format&fit=crop&w=900&q=80", pt: { name: "Camuflagem de Fios Brancos", desc: "Tonalização subtil de aspeto natural para cabelo ou barba." }, en: { name: "Grey Blending", desc: "Subtle, natural-looking tone blending for hair or beard." } },
 ];
 
-const STAGE_ITEMS = [
-    { serviceId: "fade", priceAoa: 6500, duration: "40 min", accent: "#d4af68", glow: "rgba(212, 175, 104, 0.25)", image: "https://images.unsplash.com/photo-1621605815971-fbc98d665033?auto=format&fit=crop&w=1200&q=82", pt: { tag: "Mais pedido", title: "Fade Navalhado", desc: "Degradê limpo na navalha, contorno cirúrgico e finalização com pomada mate." }, en: { tag: "Most requested", title: "Razor Skin Fade", desc: "Clean razor fade, sharp contours, and refined matte styling." } },
-    { serviceId: "barba", priceAoa: 5000, duration: "30 min", accent: "#c97b4b", glow: "rgba(201, 123, 75, 0.24)", image: "https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=1200&q=82", pt: { tag: "Ritual clássico", title: "Barba Terapia", desc: "Toalha quente aromática, navalha de precisão e hidratação com óleo de argão." }, en: { tag: "Classic ritual", title: "Beard Therapy", desc: "Aromatic hot towel, straight-razor precision, and argan oil conditioning." } },
-    { serviceId: "combo-exec", priceAoa: 10500, duration: "65 min", accent: "#e5c37f", glow: "rgba(229, 195, 127, 0.25)", image: "https://images.unsplash.com/photo-1585747860715-2ba37e788b70?auto=format&fit=crop&w=1200&q=82", pt: { tag: "Melhor valor", title: "Combo Executivo", desc: "Fade navalhado + barba terapia + lavagem capilar num só ritual." }, en: { tag: "Best value", title: "Executive Combo", desc: "Razor skin fade + hot-towel beard therapy + wash in one session." } },
-    { serviceId: "combo-vip", priceAoa: 14500, duration: "85 min", accent: "#8fb996", glow: "rgba(143, 185, 150, 0.23)", image: "https://images.unsplash.com/photo-1517832606299-7ae9b720a186?auto=format&fit=crop&w=1200&q=82", pt: { tag: "Experiência completa", title: "Ritual Vértice VIP", desc: "Corte + barba terapia + máscara facial purificante + café expresso." }, en: { tag: "Full experience", title: "Vértice VIP Ritual", desc: "Cut + beard therapy + purifying mask + complimentary espresso." } },
+const BARBERS = [
+    { name: "Mateus Kiala", img: "https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=800&q=80", pt: { role: "Master Barber · Fundador", spec: "Especialista em fade navalhado e tesoura clássica." }, en: { role: "Master Barber · Founder", spec: "Specialist in razor skin fades and classic scissor cuts." } },
+    { name: "Daniel Tavares", img: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=800&q=80", pt: { role: "Barbeiro Sénior", spec: "Mestre em barba terapia com toalha quente e visagismo." }, en: { role: "Senior Barber", spec: "Master of hot-towel beard therapy and facial framing." } },
+    { name: "Bruno Domingos", img: "https://images.unsplash.com/photo-1517832606299-7ae9b720a186?auto=format&fit=crop&w=800&q=80", pt: { role: "Especialista em Degradê", spec: "Precisão geométrica em taper fade e acabamento limpo." }, en: { role: "Fade Specialist", spec: "Geometric precision in taper fades and sharp line-ups." } },
 ];
 
-const CURRENCIES = {
-    AOA: { rate: 1, format: (v) => `${Math.round(v).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".")} Kz` },
-    USD: { rate: 920, format: (v) => `$${Math.max(1, Math.round(v)).toLocaleString("en-US")}` },
-    EUR: { rate: 1000, format: (v) => `€${Math.max(1, Math.round(v)).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".")}` },
-    BRL: { rate: 160, format: (v) => `R$ ${Math.max(5, Math.round(v / 5) * 5).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".")}` },
-};
+const params = new URLSearchParams(window.location.search);
+let currentLang = params.get("lang") === "en" ? "en" : "pt";
+let currentCur = CURRENCIES[params.get("cur")?.toUpperCase()] ? params.get("cur").toUpperCase() : "AOA";
+let currentStage = 0;
+let slideSlot = "a";
+let selectedIds = new Set(["fade"]);
+let pickedBarber = "";
+let autoTimer = null;
+let hasInitializedLang = false;
 
-const selectedIds = new Set(["fade"]);
-let currentLang = "pt";
-let currentCurrency = "AOA";
-let manualCurrency = false;
-let activeStage = 0;
-let activeImgSlot = "a";
-let activeFilter = "all";
-let selectedTime = "11:00";
-
-function formatKz(value) {
-    if (value === 0) return currentCurrency === "AOA" ? "0 Kz" : currentCurrency === "USD" ? "$0" : currentCurrency === "EUR" ? "€0" : "R$ 0";
-    const cfg = CURRENCIES[currentCurrency] || CURRENCIES.AOA;
-    return cfg.format(value / cfg.rate);
+function formatPrice(aoa) {
+    const c = CURRENCIES[currentCur];
+    return c.fmt(aoa * c.rate);
 }
 
-function updateMoneyNodes() {
-    document.querySelectorAll("[data-money-aoa]").forEach((el) => {
-        el.textContent = formatKz(Number(el.dataset.moneyAoa));
-    });
+const toastEl = document.getElementById("toast");
+let toastTimer;
+function showToast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add("is-visible");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toastEl.classList.remove("is-visible"), 2400);
 }
 
-const stageCounter = document.getElementById("stage-counter");
-const stageTag = document.getElementById("stage-tag");
-const stageTitle = document.getElementById("stage-title");
-const stageDesc = document.getElementById("stage-desc");
-const stagePrice = document.getElementById("stage-price");
-const stageDuration = document.getElementById("stage-duration");
-const stageImgA = document.getElementById("stage-img-a");
-const stageImgB = document.getElementById("stage-img-b");
-const stageTabs = document.querySelectorAll(".stage-tab");
-const stageSelectBtn = document.getElementById("stage-select-btn");
+/* Hero Universe */
+const rootEl = document.documentElement;
+const giantWordEl = document.getElementById("hero-giant-word");
+function setUniverse(idx, animate = true) {
+    currentStage = idx;
+    const u = HERO_UNIVERSES[idx];
+    const copy = u[currentLang];
+    rootEl.style.setProperty("--hero-edge", u.edge);
+    rootEl.style.setProperty("--hero-center", u.center);
+    rootEl.style.setProperty("--accent", u.accent);
+    rootEl.style.setProperty("--accent-glow", u.glow);
 
-function setStage(index, swapImg = true) {
-    activeStage = index;
-    const item = STAGE_ITEMS[index];
-    const copy = item[currentLang];
-    document.documentElement.style.setProperty("--stage-accent", item.accent);
-    document.documentElement.style.setProperty("--stage-glow", item.glow);
+    if (animate && giantWordEl.textContent !== u.word) {
+        giantWordEl.classList.add("is-switching");
+        setTimeout(() => { giantWordEl.textContent = u.word; giantWordEl.classList.remove("is-switching"); }, 180);
+    } else { giantWordEl.textContent = u.word; }
 
-    stageCounter.textContent = `0${index + 1} / 0${STAGE_ITEMS.length}`;
-    stageTag.textContent = copy.tag;
-    stageTitle.textContent = copy.title;
-    stageDesc.textContent = copy.desc;
-    stagePrice.textContent = formatKz(item.priceAoa);
-    stageDuration.textContent = item.duration;
+    document.getElementById("hero-index").textContent = copy.idx;
+    document.getElementById("dossier-tag").textContent = copy.tag;
+    document.getElementById("dossier-dur").textContent = u.dur;
+    document.getElementById("dossier-title").textContent = copy.title;
+    document.getElementById("dossier-desc").textContent = copy.desc;
+    document.getElementById("dossier-price").textContent = formatPrice(u.priceAoa);
 
-    const current = activeImgSlot === "a" ? stageImgA : stageImgB;
-    const next = activeImgSlot === "a" ? stageImgB : stageImgA;
-    if (swapImg && current.src !== item.image) {
-        next.src = item.image;
-        next.alt = copy.title;
-        next.removeAttribute("aria-hidden");
+    const cur = slideSlot === "a" ? document.getElementById("hero-slide-a") : document.getElementById("hero-slide-b");
+    const next = slideSlot === "a" ? document.getElementById("hero-slide-b") : document.getElementById("hero-slide-a");
+    if (animate && cur.src !== u.img) {
+        next.classList.remove("is-exiting", "is-active");
+        next.src = u.img; next.alt = copy.title; next.removeAttribute("aria-hidden");
+        void next.offsetWidth;
+        cur.classList.remove("is-active"); cur.classList.add("is-exiting"); cur.setAttribute("aria-hidden", "true");
         next.classList.add("is-active");
-        current.classList.remove("is-active");
-        current.setAttribute("aria-hidden", "true");
-        activeImgSlot = activeImgSlot === "a" ? "b" : "a";
-    } else {
-        current.alt = copy.title;
-    }
+        slideSlot = slideSlot === "a" ? "b" : "a";
+    } else { cur.src = u.img; cur.alt = copy.title; }
 
-    stageTabs.forEach((btn, idx) => {
-        const active = idx === index;
-        btn.classList.toggle("is-active", active);
-        btn.setAttribute("aria-selected", String(active));
+    document.querySelectorAll(".orb-item").forEach((b, i) => {
+        b.classList.toggle("is-active", i === idx);
+        b.setAttribute("aria-selected", String(i === idx));
     });
 }
-
-stageTabs.forEach((btn) => btn.addEventListener("click", () => setStage(Number(btn.dataset.stage))));
-
-stageSelectBtn.addEventListener("click", () => {
-    selectedIds.add(STAGE_ITEMS[activeStage].serviceId);
-    renderServices();
-    renderSelection();
-    document.getElementById("marcar").scrollIntoView({ behavior: "smooth" });
+function startAuto() {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    clearInterval(autoTimer);
+    autoTimer = setInterval(() => setUniverse((currentStage + 1) % HERO_UNIVERSES.length, true), 5800);
+}
+document.querySelectorAll(".orb-item").forEach((b) => b.addEventListener("click", () => { setUniverse(Number(b.dataset.stage), true); startAuto(); }));
+document.getElementById("dossier-add").addEventListener("click", () => {
+    const u = HERO_UNIVERSES[currentStage];
+    selectedIds.add(u.id);
+    renderLedger();
+    showToast(`${u[currentLang].title} — ${TRANSLATIONS[currentLang].toastAdded}`);
 });
 
-const servicesGrid = document.getElementById("services-grid");
-const selectedList = document.getElementById("selected-list");
-const totalPriceEl = document.getElementById("total-price");
-const totalDurationEl = document.getElementById("total-duration");
-const headerCountEl = document.getElementById("header-selection-count");
-
-function renderServices() {
-    const dict = I18N[currentLang];
-    servicesGrid.innerHTML = SERVICES.map((s) => {
-        const copy = s[currentLang];
-        const isSelected = selectedIds.has(s.id);
-        const isHidden = activeFilter !== "all" && s.cat !== activeFilter;
+/* Service Ledger */
+const ledgerEl = document.getElementById("service-ledger");
+const previewFrame = document.getElementById("ledger-preview-frame");
+const previewImg = document.getElementById("ledger-preview-img");
+function updateLedgerPreview(svc) {
+    if (previewImg.src !== svc.img) {
+        previewFrame.classList.add("is-swapping");
+        setTimeout(() => { previewImg.src = svc.img; previewImg.alt = svc[currentLang].name; previewFrame.classList.remove("is-swapping"); }, 130);
+    }
+    document.getElementById("ledger-preview-num").textContent = svc.num;
+    document.getElementById("ledger-preview-dur").textContent = svc.dur;
+}
+function renderLedger() {
+    const dict = TRANSLATIONS[currentLang];
+    ledgerEl.innerHTML = SERVICES.map((s) => {
+        const sel = selectedIds.has(s.id);
         return `
-            <article class="service-item${isSelected ? " is-selected" : ""}${isHidden ? " is-hidden" : ""}">
-                <div>
-                    <span class="service-cat">${copy.catLabel}</span>
-                    <h3>${copy.name}</h3>
-                    <p>${copy.desc}</p>
-                </div>
-                <div class="service-right">
-                    <div>
-                        <div class="service-price">${formatKz(s.price)}</div>
-                        <div class="service-time">${s.duration} min</div>
-                    </div>
-                    <button type="button" class="toggle-service-btn" data-toggle-service="${s.id}">
-                        ${isSelected ? dict.btnSelected : dict.btnAdd}
-                    </button>
-                </div>
-            </article>
+            <button type="button" class="service-row${sel ? " is-selected" : ""}" data-id="${s.id}" aria-pressed="${sel}" data-cursor="${sel ? "✓" : "+"}">
+                <span class="s-num">${s.num}</span>
+                <span class="s-main">
+                    <h3>${s[currentLang].name}</h3>
+                    <p>${s[currentLang].desc}</p>
+                </span>
+                <span class="s-right">
+                    <span class="s-price-col">
+                        <strong class="s-price">${formatPrice(s.priceAoa)}</strong>
+                        <span class="s-dur">${s.dur}</span>
+                    </span>
+                    <span class="s-check" aria-hidden="true">${sel ? "✓" : "+"}</span>
+                </span>
+            </button>
         `;
     }).join("");
 
-    servicesGrid.querySelectorAll("[data-toggle-service]").forEach((btn) => {
-        btn.addEventListener("click", () => {
-            const id = btn.dataset.toggleService;
-            if (selectedIds.has(id)) selectedIds.delete(id);
-            else selectedIds.add(id);
-            renderServices();
-            renderSelection();
+    ledgerEl.querySelectorAll(".service-row").forEach((row) => {
+        const svc = SERVICES.find((x) => x.id === row.dataset.id);
+        row.addEventListener("mouseenter", () => updateLedgerPreview(svc));
+        row.addEventListener("click", () => {
+            if (selectedIds.has(svc.id)) selectedIds.delete(svc.id);
+            else selectedIds.add(svc.id);
+            updateLedgerPreview(svc);
+            renderLedger();
         });
     });
-}
 
-function renderSelection() {
-    const dict = I18N[currentLang];
     const chosen = SERVICES.filter((s) => selectedIds.has(s.id));
-    if (chosen.length === 0) {
-        selectedList.innerHTML = `<li><span>${dict.emptySelection}</span></li>`;
-        totalPriceEl.textContent = formatKz(0);
-        totalDurationEl.textContent = "—";
-        headerCountEl.hidden = true;
-        return;
-    }
-
-    let totalKz = 0;
-    let totalMin = 0;
-    selectedList.innerHTML = chosen.map((s) => {
-        totalKz += s.price;
-        totalMin += s.duration;
-        return `<li><span>${s[currentLang].name} (${s.duration} min)</span><strong>${formatKz(s.price)}</strong></li>`;
-    }).join("");
-
-    totalPriceEl.textContent = formatKz(totalKz);
-    totalDurationEl.textContent = `${totalMin} min`;
-    headerCountEl.textContent = String(chosen.length);
-    headerCountEl.hidden = false;
+    const totalAoa = chosen.reduce((acc, s) => acc + s.priceAoa, 0);
+    document.getElementById("summary-count").textContent = `${chosen.length} ${chosen.length === 1 ? dict.svcSingular : dict.svcPlural}`;
+    document.getElementById("summary-total").textContent = formatPrice(totalAoa);
+    document.getElementById("ticket-total").textContent = formatPrice(totalAoa);
+    document.getElementById("ticket-list").innerHTML = chosen.length
+        ? chosen.map((s) => `<li><span>${s[currentLang].name} (${s.dur})</span><strong>${formatPrice(s.priceAoa)}</strong></li>`).join("")
+        : `<li><span>${dict.errEmpty}</span></li>`;
+    bindCursorTargets();
 }
 
-document.querySelectorAll(".filter-btn").forEach((btn) => {
-    btn.addEventListener("click", () => {
-        activeFilter = btn.dataset.filter;
-        document.querySelectorAll(".filter-btn").forEach((b) => {
-            const on = b === btn;
-            b.classList.toggle("is-active", on);
-            b.setAttribute("aria-pressed", String(on));
+/* Master Barbers */
+const mastersGrid = document.getElementById("masters-grid");
+function renderBarbers() {
+    mastersGrid.innerHTML = BARBERS.map((b) => `
+        <button type="button" class="master-card${pickedBarber === b.name ? " is-picked" : ""}" data-barber="${b.name}" data-cursor="ESCOLHER">
+            <div class="master-photo"><img src="${b.img}" alt="${b.name}" loading="lazy"></div>
+            <div class="master-info">
+                <span class="master-role">${b[currentLang].role}</span>
+                <h3>${b.name}</h3>
+                <p>${b[currentLang].spec}</p>
+            </div>
+        </button>
+    `).join("");
+
+    mastersGrid.querySelectorAll(".master-card").forEach((card) => {
+        card.addEventListener("click", () => {
+            pickedBarber = card.dataset.barber;
+            document.getElementById("b-barber").value = pickedBarber;
+            renderBarbers();
+            showToast(`${pickedBarber} — ${TRANSLATIONS[currentLang].toastBarber}`);
         });
-        renderServices();
     });
-});
-
-document.getElementById("clear-services").addEventListener("click", () => {
-    selectedIds.clear();
-    renderServices();
-    renderSelection();
-});
-
-document.querySelectorAll("[data-pick-barber]").forEach((btn) => {
-    btn.addEventListener("click", () => {
-        document.getElementById("barber-select").value = btn.dataset.pickBarber;
-        document.getElementById("marcar").scrollIntoView({ behavior: "smooth" });
-    });
-});
-
-document.querySelectorAll(".slot-btn").forEach((btn) => {
-    btn.addEventListener("click", () => {
-        selectedTime = btn.dataset.time;
-        document.querySelectorAll(".slot-btn").forEach((b) => b.classList.toggle("is-active", b === btn));
-    });
-});
-
-/* Currency & Language Switcher */
-function setCurrency(cur, isUserAction = false) {
-    if (!CURRENCIES[cur]) return;
-    currentCurrency = cur;
-    if (isUserAction) manualCurrency = true;
-    document.querySelectorAll("[data-currency-select]").forEach((sel) => { sel.value = cur; });
-    updateMoneyNodes();
-    renderServices();
-    renderSelection();
-    setStage(activeStage, false);
-    try { localStorage.setItem("vertice_currency", cur); } catch {}
+    bindCursorTargets();
 }
 
-function setLanguage(lang, isUserClick = false) {
-    if (!I18N[lang]) return;
+/* Language & Currency */
+const curDesktop = document.getElementById("currency-select");
+const curMobile = document.getElementById("currency-select-mobile");
+function setCurrency(cur) {
+    if (!CURRENCIES[cur]) return;
+    currentCur = cur;
+    curDesktop.value = cur;
+    curMobile.value = cur;
+    setUniverse(currentStage, false);
+    renderLedger();
+}
+curDesktop.addEventListener("change", () => setCurrency(curDesktop.value));
+curMobile.addEventListener("change", () => setCurrency(curMobile.value));
+
+function setLanguage(lang) {
+    if (!TRANSLATIONS[lang]) return;
+    if (hasInitializedLang) document.body.classList.add("lang-switched");
     currentLang = lang;
-    if (isUserClick) {
-        if (lang === "en" && currentCurrency === "AOA") setCurrency("USD", false);
-        else if (lang === "pt" && !manualCurrency && currentCurrency === "USD") setCurrency("AOA", false);
-    }
-    const dict = I18N[lang];
+    const dict = TRANSLATIONS[lang];
     document.documentElement.lang = lang === "pt" ? "pt-AO" : "en";
     document.title = dict.pageTitle;
-
-    document.querySelectorAll("[data-i18n]").forEach((el) => {
-        const key = el.dataset.i18n;
-        if (dict[key]) el.textContent = dict[key];
-    });
-    document.querySelectorAll("[data-i18n-html]").forEach((el) => {
-        const key = el.dataset.i18nHtml;
-        if (dict[key]) el.innerHTML = dict[key];
-    });
-    document.querySelectorAll("[data-i18n-placeholder]").forEach((el) => {
-        const key = el.dataset.i18nPlaceholder;
-        if (dict[key]) el.setAttribute("placeholder", dict[key]);
-    });
-
-    document.querySelectorAll(".lang-btn").forEach((btn) => {
-        const on = btn.dataset.lang === lang;
-        btn.classList.toggle("is-active", on);
-        btn.setAttribute("aria-pressed", String(on));
-    });
-
-    updateMoneyNodes();
-    renderServices();
-    renderSelection();
-    setStage(activeStage, false);
-
-    try { localStorage.setItem("vertice_lang", lang); } catch {}
+    document.querySelectorAll("[data-i18n]").forEach((el) => { if (dict[el.dataset.i18n]) el.textContent = dict[el.dataset.i18n]; });
+    document.querySelectorAll("[data-i18n-html]").forEach((el) => { if (dict[el.dataset.i18nHtml]) el.innerHTML = dict[el.dataset.i18nHtml]; });
+    document.querySelectorAll("[data-i18n-placeholder]").forEach((el) => { if (dict[el.dataset.i18nPlaceholder]) el.setAttribute("placeholder", dict[el.dataset.i18nPlaceholder]); });
+    document.querySelectorAll(".lang-btn").forEach((b) => { b.classList.toggle("is-active", b.dataset.lang === lang); b.setAttribute("aria-pressed", String(b.dataset.lang === lang)); });
+    setUniverse(currentStage, false);
+    renderLedger();
+    renderBarbers();
+    revealInView();
+    hasInitializedLang = true;
 }
-
-document.querySelectorAll(".lang-btn").forEach((btn) => {
-    btn.addEventListener("click", () => setLanguage(btn.dataset.lang, true));
-});
-document.querySelectorAll("[data-currency-select]").forEach((sel) => {
-    sel.addEventListener("change", () => setCurrency(sel.value, true));
-});
+document.querySelectorAll(".lang-btn").forEach((b) => b.addEventListener("click", () => setLanguage(b.dataset.lang)));
 
 /* Booking Form -> WhatsApp */
 const bookingForm = document.getElementById("booking-form");
-const feedbackEl = document.getElementById("form-feedback");
-
-bookingForm.addEventListener("submit", (event) => {
-    event.preventDefault();
-    const dict = I18N[currentLang];
+const formStatus = document.getElementById("form-status");
+bookingForm.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const dict = TRANSLATIONS[currentLang];
     const name = bookingForm.elements.name.value.trim();
-    const barberOpt = bookingForm.elements.barber.selectedOptions[0];
-    const dayOpt = bookingForm.elements.day.selectedOptions[0];
-    const barber = barberOpt ? barberOpt.textContent : bookingForm.elements.barber.value;
-    const day = dayOpt ? dayOpt.textContent : bookingForm.elements.day.value;
-    const notes = bookingForm.elements.notes.value.trim();
     const chosen = SERVICES.filter((s) => selectedIds.has(s.id));
-
-    feedbackEl.classList.remove("is-error");
-    if (!name) {
-        feedbackEl.textContent = dict.errName;
-        feedbackEl.classList.add("is-error");
-        bookingForm.elements.name.focus();
-        return;
-    }
-
-    const totalKz = chosen.reduce((sum, s) => sum + s.price, 0);
-    const servicesText = chosen.length
-        ? chosen.map((s) => `• ${s[currentLang].name} — ${formatKz(s.price)}`).join("\n")
-        : dict.waTbd;
-
-    const msg = [
-        dict.waIntro,
-        "",
-        `${dict.waClient}: ${name}`,
-        `${dict.waBarber}: ${barber}`,
-        `${dict.waWhen}: ${day} ${dict.waAt} ${selectedTime}`,
-        "",
-        dict.waServices,
-        servicesText,
-        chosen.length ? `\n${dict.waTotal}: ${formatKz(totalKz)}` : "",
-        notes ? `${dict.waNotes}: ${notes}` : "",
-    ].filter(Boolean).join("\n");
-
-    feedbackEl.textContent = dict.okWa;
+    formStatus.classList.remove("is-error");
+    if (!name) { formStatus.textContent = dict.errName; formStatus.classList.add("is-error"); return; }
+    if (!chosen.length) { formStatus.textContent = dict.errEmpty; formStatus.classList.add("is-error"); return; }
+    const totalAoa = chosen.reduce((a, s) => a + s.priceAoa, 0);
+    const itemsText = chosen.map((s) => `• ${s[currentLang].name} (${formatPrice(s.priceAoa)})`).join("\n");
+    const msg = `${dict.waHead}\n\n${dict.waName}: ${name}\n${dict.waBarber}: ${bookingForm.elements.barber.value}\n${dict.waWhen}: ${bookingForm.elements.day.value} · ${bookingForm.elements.time.value}\n\n${dict.waItems}:\n${itemsText}\n\n${dict.waTotal}: ${formatPrice(totalAoa)}`;
+    formStatus.textContent = dict.okWa;
     window.open(`https://wa.me/244959863822?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
 });
 
-/* Mobile Drawer */
+/* Scroll, Parallax, Cursor & Drawer */
+const progressBar = document.getElementById("scroll-progress");
+const siteHeader = document.getElementById("top");
+const giantLayer = document.getElementById("hero-giant-layer");
+const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const revealEls = Array.from(document.querySelectorAll(".reveal"));
+function revealInView() {
+    const threshold = window.innerHeight * 1.02;
+    revealEls.forEach((el) => { if (!el.classList.contains("is-visible") && el.getBoundingClientRect().top <= threshold) el.classList.add("is-visible"); });
+}
+function revealUpToTarget(hash) {
+    if (!hash || hash === "#") return;
+    const t = document.querySelector(hash);
+    if (t) {
+        const limitY = t.getBoundingClientRect().top + window.scrollY + window.innerHeight;
+        revealEls.forEach((el) => {
+            const elY = el.getBoundingClientRect().top + window.scrollY;
+            if (elY <= limitY || t.contains(el)) el.classList.add("is-visible");
+        });
+    }
+    setTimeout(revealInView, 150);
+    setTimeout(revealInView, 500);
+}
+window.addEventListener("scroll", () => {
+    const st = window.scrollY;
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    progressBar.style.width = max > 0 ? `${(st / max) * 100}%` : "0%";
+    siteHeader.classList.toggle("is-scrolled", st > 24);
+    if (!reducedMotion && st < window.innerHeight * 1.2) giantLayer.style.transform = `translateY(${st * 0.15}px)`;
+    if (!reducedMotion) {
+        document.querySelectorAll("[data-parallax]").forEach((el) => {
+            const offset = (el.getBoundingClientRect().top - window.innerHeight * 0.5) * (Number(el.dataset.parallax) || 0.05);
+            el.style.transform = `translateY(${offset.toFixed(1)}px)`;
+        });
+    }
+    revealInView();
+}, { passive: true });
+
+if ("IntersectionObserver" in window && !reducedMotion) {
+    const obs = new IntersectionObserver((entries) => entries.forEach((en) => { if (en.isIntersecting) { en.target.classList.add("is-visible"); obs.unobserve(en.target); } }), { threshold: 0.01, rootMargin: "0px 0px 40px 0px" });
+    revealEls.forEach((el) => obs.observe(el));
+} else { revealEls.forEach((el) => el.classList.add("is-visible")); }
+document.querySelectorAll('a[href^="#"]').forEach((l) => l.addEventListener("click", () => { if (mobileDrawer.classList.contains("is-open")) closeDrawer(); revealUpToTarget(l.getAttribute("href")); }));
+window.addEventListener("hashchange", () => revealUpToTarget(window.location.hash));
+
+const finePointer = window.matchMedia("(pointer: fine)").matches && !reducedMotion;
+const cursorEl = document.getElementById("custom-cursor");
+const cursorLabel = document.getElementById("cursor-label");
+const visualFrame = document.getElementById("visual-frame");
+if (finePointer) {
+    let cx = 0, cy = 0, tx = 0, ty = 0;
+    document.addEventListener("mousemove", (e) => { tx = e.clientX; ty = e.clientY; cursorEl.classList.add("is-visible"); });
+    document.addEventListener("mouseleave", () => cursorEl.classList.remove("is-visible"));
+    (function loop() { cx += (tx - cx) * 0.18; cy += (ty - cy) * 0.18; cursorEl.style.left = `${cx}px`; cursorEl.style.top = `${cy}px`; requestAnimationFrame(loop); })();
+    const heroEl = document.getElementById("hero");
+    heroEl.addEventListener("mousemove", (e) => { const r = heroEl.getBoundingClientRect(); visualFrame.style.transform = `translate3d(${((e.clientX - r.left) / r.width - 0.5) * -14}px, ${((e.clientY - r.top) / r.height - 0.5) * -10}px, 0)`; });
+    heroEl.addEventListener("mouseleave", () => { visualFrame.style.transform = ""; });
+    document.querySelectorAll(".magnetic").forEach((btn) => {
+        btn.addEventListener("mousemove", (e) => { const r = btn.getBoundingClientRect(); btn.style.transform = `translate(${(e.clientX - (r.left + r.width / 2)) * 0.16}px, ${(e.clientY - (r.top + r.height / 2)) * 0.16}px)`; });
+        btn.addEventListener("mouseleave", () => { btn.style.transform = ""; });
+    });
+}
+function bindCursorTargets() {
+    if (!finePointer) return;
+    document.querySelectorAll("[data-cursor]").forEach((el) => {
+        if (el.dataset.cursorBound) return;
+        el.dataset.cursorBound = "1";
+        el.addEventListener("mouseenter", () => { cursorLabel.textContent = el.dataset.cursor; cursorEl.classList.add("is-expanded"); });
+        el.addEventListener("mouseleave", () => { cursorEl.classList.remove("is-expanded"); cursorLabel.textContent = ""; });
+    });
+}
+
 const menuToggle = document.getElementById("menu-toggle");
 const mobileDrawer = document.getElementById("mobile-drawer");
 const drawerBackdrop = document.getElementById("drawer-backdrop");
 const drawerClose = document.getElementById("drawer-close");
-
-function openDrawer() {
-    mobileDrawer.classList.add("is-open");
-    mobileDrawer.setAttribute("aria-hidden", "false");
-    drawerBackdrop.hidden = false;
-    requestAnimationFrame(() => drawerBackdrop.classList.add("is-visible"));
-    menuToggle.setAttribute("aria-expanded", "true");
-    document.body.classList.add("drawer-open");
-}
-
-function closeDrawer() {
-    mobileDrawer.classList.remove("is-open");
-    mobileDrawer.setAttribute("aria-hidden", "true");
-    drawerBackdrop.classList.remove("is-visible");
-    menuToggle.setAttribute("aria-expanded", "false");
-    document.body.classList.remove("drawer-open");
-    setTimeout(() => { if (!mobileDrawer.classList.contains("is-open")) drawerBackdrop.hidden = true; }, 220);
-}
-
+function openDrawer() { mobileDrawer.classList.add("is-open"); mobileDrawer.setAttribute("aria-hidden", "false"); drawerBackdrop.hidden = false; requestAnimationFrame(() => drawerBackdrop.classList.add("is-visible")); menuToggle.setAttribute("aria-expanded", "true"); document.body.classList.add("drawer-open"); drawerClose.focus(); }
+function closeDrawer() { mobileDrawer.classList.remove("is-open"); mobileDrawer.setAttribute("aria-hidden", "true"); drawerBackdrop.classList.remove("is-visible"); menuToggle.setAttribute("aria-expanded", "false"); document.body.classList.remove("drawer-open"); setTimeout(() => { if (!mobileDrawer.classList.contains("is-open")) drawerBackdrop.hidden = true; }, 240); }
 menuToggle.addEventListener("click", openDrawer);
 drawerClose.addEventListener("click", closeDrawer);
 drawerBackdrop.addEventListener("click", closeDrawer);
-document.querySelectorAll("[data-drawer-close]").forEach((el) => el.addEventListener("click", closeDrawer));
+document.querySelectorAll("[data-drawer-close]").forEach((el) => {
+    el.addEventListener("click", (e) => {
+        const href = el.getAttribute("href");
+        closeDrawer();
+        if (href && href.startsWith("#")) {
+            e.preventDefault();
+            revealUpToTarget(href);
+            const target = document.querySelector(href);
+            if (target) {
+                history.replaceState(null, "", href);
+                requestAnimationFrame(() => target.scrollIntoView({ behavior: "smooth" }));
+            }
+        }
+    });
+});
 document.addEventListener("keydown", (e) => { if (e.key === "Escape" && mobileDrawer.classList.contains("is-open")) closeDrawer(); });
 
-try {
-    const params = new URLSearchParams(window.location.search);
-    const pLang = (params.get("lang") || "").toLowerCase();
-    const pCur = (params.get("cur") || "").toUpperCase();
-    const saved = localStorage.getItem("vertice_lang");
-    const savedCur = localStorage.getItem("vertice_currency");
-    if (pLang === "en" || pLang === "pt") currentLang = pLang;
-    else if (saved === "en" || saved === "pt") currentLang = saved;
-    if (CURRENCIES[pCur]) { currentCurrency = pCur; manualCurrency = true; }
-    else if (CURRENCIES[savedCur]) currentCurrency = savedCur;
-    else if (currentLang === "en") currentCurrency = "USD";
-} catch {}
-
-setCurrency(currentCurrency, false);
-setLanguage(currentLang, false);
+setCurrency(currentCur);
+setLanguage(currentLang);
+bindCursorTargets();
+startAuto();

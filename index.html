@@ -3,53 +3,50 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Vértice Barbearia em Talatona, Luanda. Cortes de precisão, fade navalhado, barba terapia e marcação direta no WhatsApp.">
-    <meta name="theme-color" content="#0b0a09">
-    <title>Vértice Barbearia | Cortes de Precisão &amp; Barba em Luanda</title>
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23141210' stroke='%23d4af68' stroke-width='2.5'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-family='Georgia,serif' font-weight='700' font-size='28' fill='%23d4af68'%3EV%3C/text%3E%3C/svg%3E">
+    <meta name="description" content="Vértice Barbearia — Clube masculino de precisão em Luanda. Fade navalhado, barba terapia e marcação direta no WhatsApp.">
+    <meta name="theme-color" content="#080706">
+    <title>Vértice Barbearia — Grooming Club · Luanda</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230b0908'/%3E%3Crect x='3' y='3' width='58' height='58' fill='none' stroke='%23d4af68' stroke-width='2.5'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='Georgia,serif' font-size='32' fill='%23d4af68'%3EV%3C/text%3E%3C/svg%3E">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Syne:wght@700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+    <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+    <div class="custom-cursor" id="custom-cursor" aria-hidden="true"><span class="cursor-label" id="cursor-label"></span></div>
+
     <header class="site-header" id="top">
         <div class="header-inner">
             <a class="brand" href="#top" aria-label="Vértice Barbearia">
-                <span class="brand-mark" aria-hidden="true">V</span>
+                <span class="brand-monogram">V</span>
                 <span class="brand-text">
-                    <strong>Vértice</strong>
-                    <small data-i18n="brand.sub">Barbearia · Luanda</small>
+                    <strong>VÉRTICE</strong>
+                    <small data-i18n="brand.sub">Grooming Club · Luanda</small>
                 </span>
             </a>
 
             <nav class="main-nav" aria-label="Navegação principal">
-                <a href="#servicos" data-i18n="nav.services">Serviços</a>
-                <a href="#equipa" data-i18n="nav.barbers">Barbeiros</a>
-                <a href="#galeria" data-i18n="nav.space">Ambiente</a>
-                <a href="#marcar" data-i18n="nav.book">Marcar Hora</a>
+                <a href="#rituais" data-i18n="nav.services">Menu</a>
+                <a href="#mestres" data-i18n="nav.barbers">Mestres</a>
+                <a href="#clube" data-i18n="nav.club">O Clube</a>
+                <a href="#marcar" data-i18n="nav.book">Marcar</a>
             </nav>
 
             <div class="header-actions">
-                <select class="currency-select" data-currency-select aria-label="Moeda / Currency">
+                <select class="currency-select" id="currency-select" aria-label="Moeda / Currency">
                     <option value="AOA">Kz</option>
                     <option value="USD">US$</option>
-                    <option value="EUR">€ EUR</option>
-                    <option value="BRL">R$ BRL</option>
+                    <option value="EUR">€</option>
+                    <option value="BRL">R$</option>
                 </select>
                 <div class="lang-switch" role="group" aria-label="Idioma / Language">
                     <button type="button" class="lang-btn is-active" data-lang="pt" aria-pressed="true">PT</button>
                     <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
                 </div>
-
-                <a class="btn-header" href="#marcar">
-                    <span data-i18n="header.cta">Reservar</span>
-                    <span class="badge-count" id="header-selection-count" hidden>0</span>
-                </a>
+                <a class="header-cta magnetic" href="#marcar" data-i18n="header.cta">Reservar Cadeira ↗</a>
                 <button type="button" class="menu-toggle" id="menu-toggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="mobile-drawer">
-                    <span></span>
-                    <span></span>
-                    <span></span>
+                    <span></span><span></span>
                 </button>
             </div>
         </div>
@@ -57,316 +54,294 @@
 
     <div class="drawer-backdrop" id="drawer-backdrop" hidden></div>
     <aside class="mobile-drawer" id="mobile-drawer" aria-label="Menu móvel" aria-hidden="true">
-        <div class="drawer-head">
-            <span class="brand">
-                <span class="brand-mark" aria-hidden="true">V</span>
-                <span class="brand-text">
-                    <strong>Vértice</strong>
-                    <small data-i18n="brand.sub">Barbearia · Luanda</small>
-                </span>
-            </span>
+        <div class="drawer-header">
+            <span class="drawer-brand">VÉRTICE / LUANDA</span>
             <button type="button" class="drawer-close" id="drawer-close" aria-label="Fechar menu">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
             </button>
         </div>
-        <nav class="drawer-nav">
-            <a href="#servicos" data-drawer-close data-i18n="drawer.services">Serviços &amp; Preços</a>
-            <a href="#equipa" data-drawer-close data-i18n="nav.barbers">Barbeiros</a>
-            <a href="#galeria" data-drawer-close data-i18n="nav.space">Ambiente</a>
-            <a href="#marcar" data-drawer-close data-i18n="nav.book">Marcar Hora</a>
+        <nav class="drawer-nav" aria-label="Links móveis">
+            <a href="#rituais" data-drawer-close><em>01</em><span data-i18n="nav.services">Menu</span></a>
+            <a href="#mestres" data-drawer-close><em>02</em><span data-i18n="nav.barbers">Mestres</span></a>
+            <a href="#clube" data-drawer-close><em>03</em><span data-i18n="nav.club">O Clube</span></a>
+            <a href="#marcar" data-drawer-close><em>04</em><span data-i18n="nav.book">Marcar</span></a>
         </nav>
-        <div class="drawer-foot">
+        <div class="drawer-footer">
             <div class="drawer-controls">
-                <div class="lang-switch lang-switch--drawer" role="group" aria-label="Idioma / Language">
+                <div class="lang-switch" role="group" aria-label="Idioma / Language">
                     <button type="button" class="lang-btn is-active" data-lang="pt" aria-pressed="true">PT</button>
                     <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
                 </div>
-                <select class="currency-select" data-currency-select aria-label="Moeda / Currency">
-                    <option value="AOA">Kz (AOA)</option>
-                    <option value="USD">US$ (USD)</option>
-                    <option value="EUR">€ (EUR)</option>
-                    <option value="BRL">R$ (BRL)</option>
+                <select class="currency-select" id="currency-select-mobile" aria-label="Moeda / Currency">
+                    <option value="AOA">Kz</option>
+                    <option value="USD">US$</option>
+                    <option value="EUR">€</option>
+                    <option value="BRL">R$</option>
                 </select>
             </div>
-            <a class="btn btn-whatsapp btn-block" href="#marcar" data-drawer-close data-i18n="hero.ctaPrimary">Marcar no WhatsApp</a>
+            <a class="btn btn-gold btn-block" href="#marcar" data-drawer-close data-i18n="header.ctaMobile">Reservar no WhatsApp</a>
         </div>
     </aside>
 
     <main>
-        <section class="hero">
-            <div class="hero-glow" aria-hidden="true"></div>
-            <div class="container hero-grid">
-                <div class="hero-copy">
-                    <div class="location-pill">
-                        <span class="pulse-dot" aria-hidden="true"></span>
-                        <span data-i18n="hero.pill">Talatona, Luanda · Seg a Sáb, 08h30 – 20h00</span>
+        <!-- ACT 01: FULL-BLEED COLOR-MORPHING NOIR HERO -->
+        <section class="hero-stage" id="hero">
+            <div class="hero-atmosphere" aria-hidden="true"></div>
+            <div class="hero-gridlines" aria-hidden="true"></div>
+            <div class="hero-giant-layer" id="hero-giant-layer" aria-hidden="true">
+                <span class="hero-giant-word" id="hero-giant-word">PRECISÃO</span>
+            </div>
+
+            <div class="container hero-shell">
+                <div class="hero-top-meta">
+                    <span class="live-indicator"><i aria-hidden="true"></i><span data-i18n="hero.status">Talatona &amp; Miramar · Ter–Dom 09h–21h</span></span>
+                    <span class="hero-index" id="hero-index">01 / 04 — ASSINATURA</span>
+                </div>
+
+                <div class="hero-editorial-grid">
+                    <div class="hero-headline-col">
+                        <h1 class="display-title" data-i18n-html="hero.title">
+                            <span class="mask-line"><span class="mask-inner">A arte da lâmina,</span></span>
+                            <span class="mask-line"><span class="mask-inner"><em>precisão em cada</em></span></span>
+                            <span class="mask-line"><span class="mask-inner">detalhe do corte.</span></span>
+                        </h1>
+                        <p class="hero-statement" data-i18n="hero.lead">
+                            Um clube masculino desenhado para quem exige fade cirúrgico, toalha quente aromática e pontualidade absoluta — com marcação em 30 segundos no WhatsApp.
+                        </p>
+                        <div class="hero-cta-row">
+                            <a class="btn btn-gold magnetic" href="#marcar" data-cursor="MARCAR">
+                                <span data-i18n="hero.ctaPrimary">Reservar Cadeira</span>
+                                <span aria-hidden="true">→</span>
+                            </a>
+                            <a class="btn btn-editorial magnetic" href="#rituais" data-cursor="MENU" data-i18n="hero.ctaSecondary">Montar Ritual</a>
+                        </div>
                     </div>
 
-                    <h1 data-i18n-html="hero.title">Precisão na lâmina, <em>presença impecável.</em></h1>
-
-                    <p class="hero-lead" data-i18n="hero.lead">
-                        Barbearia de assinatura para quem valoriza acabamento limpo, toalha quente e atendimento pontual — sem filas de espera. Escolhe o serviço e marca em 30 segundos pelo WhatsApp.
-                    </p>
-
-                    <div class="hero-actions">
-                        <a class="btn btn-whatsapp" href="#marcar">
-                            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.49 0 .15 5.34.15 11.91c0 2.1.55 4.15 1.59 5.95L0 24l6.33-1.66a11.87 11.87 0 0 0 5.73 1.46h.01c6.57 0 11.91-5.34 11.91-11.91 0-3.18-1.24-6.17-3.46-8.41ZM12.07 21.8h-.01a9.87 9.87 0 0 1-5.04-1.38l-.36-.21-3.76.99 1-3.66-.24-.38a9.84 9.84 0 0 1-1.51-5.25c0-5.46 4.44-9.9 9.91-9.9 2.64 0 5.13 1.03 7 2.9a9.84 9.84 0 0 1 2.9 7c0 5.46-4.44 9.89-9.89 9.89Zm5.43-7.41c-.3-.15-1.76-.87-2.04-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.25-.46-2.38-1.47-.88-.78-1.47-1.75-1.64-2.04-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.22 3.08.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35Z"/></svg>
-                            <span data-i18n="hero.ctaPrimary">Marcar no WhatsApp</span>
-                        </a>
-                        <a class="btn btn-outline" href="#servicos" data-i18n="hero.ctaSecondary">Ver preçário em Kz</a>
-                    </div>
-
-                    <div class="hero-metrics">
-                        <div>
-                            <strong>4.9★</strong>
-                            <span data-i18n="hero.m1">Avaliação média</span>
+                    <div class="hero-visual-col">
+                        <div class="visual-frame" id="visual-frame" data-cursor="RITUAL">
+                            <img class="hero-slide is-active" id="hero-slide-a" src="https://images.unsplash.com/photo-1621605815971-fbc98d665033?auto=format&fit=crop&w=1200&q=82" alt="Fade navalhado de precisão na Vértice Barbearia">
+                            <img class="hero-slide" id="hero-slide-b" src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=1200&q=82" alt="" aria-hidden="true">
+                            <div class="visual-frame-vignette" aria-hidden="true"></div>
                         </div>
-                        <div>
-                            <strong data-money-aoa="4500">4.500 Kz</strong>
-                            <span data-i18n="hero.m2">Cortes desde</span>
-                        </div>
-                        <div>
-                            <strong>0 min</strong>
-                            <span data-i18n="hero.m3">Espera com hora</span>
-                        </div>
+
+                        <aside class="hero-dossier" aria-label="Destaque do ritual">
+                            <div class="dossier-meta">
+                                <span id="dossier-tag">Mais pedido</span>
+                                <span id="dossier-dur">40 min</span>
+                            </div>
+                            <h2 id="dossier-title">Fade Navalhado</h2>
+                            <p id="dossier-desc">Degradê limpo na navalha, contorno cirúrgico e finalização com pomada mate.</p>
+                            <div class="dossier-foot">
+                                <strong class="dossier-price" id="dossier-price">6.500 Kz</strong>
+                                <button type="button" class="dossier-cta" id="dossier-add" data-cursor="+ ADICIONAR">
+                                    <span data-i18n="stage.add">Adicionar ao ritual</span>
+                                    <span aria-hidden="true">+</span>
+                                </button>
+                            </div>
+                        </aside>
                     </div>
                 </div>
 
-                <aside class="hero-stage" id="hero-stage" aria-label="Destaques de cortes e rituais">
-                    <div class="stage-card">
-                        <div class="stage-top">
-                            <span id="stage-counter">01 / 04</span>
-                            <span class="stage-tag" id="stage-tag">Mais pedido</span>
-                        </div>
-
-                        <div class="stage-media">
-                            <img class="stage-img is-active" id="stage-img-a" src="https://images.unsplash.com/photo-1621605815971-fbc98d665033?auto=format&fit=crop&w=1200&q=82" alt="Fade navalhado de precisão na Vértice Barbearia">
-                            <img class="stage-img" id="stage-img-b" src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=1200&q=82" alt="" aria-hidden="true">
-                            <div class="stage-scrim" aria-hidden="true"></div>
-                            <div class="stage-price-badge">
-                                <strong id="stage-price">6.500 Kz</strong>
-                                <span id="stage-duration">40 min</span>
-                            </div>
-                        </div>
-
-                        <div class="stage-info">
-                            <div>
-                                <h2 id="stage-title">Fade Navalhado</h2>
-                                <p id="stage-desc">Degradê limpo na navalha, contorno cirúrgico e finalização com pomada mate.</p>
-                            </div>
-                            <button type="button" class="stage-book-btn" id="stage-select-btn" data-i18n="stage.pick">Escolher</button>
-                        </div>
-
-                        <div class="stage-tabs" role="tablist" aria-label="Alternar serviço em destaque">
-                            <button type="button" class="stage-tab is-active" role="tab" aria-selected="true" data-stage="0">
-                                <span class="tab-dot" style="--dot:#d4af68"></span>
-                                <span data-i18n="stage.t0">Fade</span>
-                            </button>
-                            <button type="button" class="stage-tab" role="tab" aria-selected="false" data-stage="1">
-                                <span class="tab-dot" style="--dot:#c97b4b"></span>
-                                <span data-i18n="stage.t1">Barba</span>
-                            </button>
-                            <button type="button" class="stage-tab" role="tab" aria-selected="false" data-stage="2">
-                                <span class="tab-dot" style="--dot:#e5c37f"></span>
-                                <span data-i18n="stage.t2">Combo VIP</span>
-                            </button>
-                            <button type="button" class="stage-tab" role="tab" aria-selected="false" data-stage="3">
-                                <span class="tab-dot" style="--dot:#8fb996"></span>
-                                <span data-i18n="stage.t3">Ritual Spa</span>
-                            </button>
-                        </div>
+                <div class="universe-bar">
+                    <div class="orb-switcher" role="tablist" aria-label="Explorar rituais">
+                        <button type="button" class="orb-item is-active" role="tab" aria-selected="true" data-stage="0">
+                            <span class="orb-thumb"><img src="https://images.unsplash.com/photo-1621605815971-fbc98d665033?auto=format&fit=crop&w=240&q=75" alt=""></span>
+                            <span class="orb-meta"><small>01</small><strong data-i18n="stage.t0">Fade</strong></span>
+                        </button>
+                        <button type="button" class="orb-item" role="tab" aria-selected="false" data-stage="1">
+                            <span class="orb-thumb"><img src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=240&q=75" alt=""></span>
+                            <span class="orb-meta"><small>02</small><strong data-i18n="stage.t1">Barba</strong></span>
+                        </button>
+                        <button type="button" class="orb-item" role="tab" aria-selected="false" data-stage="2">
+                            <span class="orb-thumb"><img src="https://images.unsplash.com/photo-1585747860715-2ba37e788b70?auto=format&fit=crop&w=240&q=75" alt=""></span>
+                            <span class="orb-meta"><small>03</small><strong data-i18n="stage.t2">Executivo</strong></span>
+                        </button>
+                        <button type="button" class="orb-item" role="tab" aria-selected="false" data-stage="3">
+                            <span class="orb-thumb"><img src="https://images.unsplash.com/photo-1517832606299-7ae9b720a186?auto=format&fit=crop&w=240&q=75" alt=""></span>
+                            <span class="orb-meta"><small>04</small><strong data-i18n="stage.t3">Ritual VIP</strong></span>
+                        </button>
                     </div>
-                </aside>
+                    <div class="scroll-cue" aria-hidden="true">
+                        <span data-i18n="hero.scroll">Scroll para explorar</span>
+                        <span class="scroll-line"></span>
+                    </div>
+                </div>
             </div>
         </section>
 
-        <section class="editorial-strip" aria-label="Diferenciais da barbearia">
-            <div class="container strip-grid">
-                <p data-i18n="strip.s1">Lâminas esterilizadas a cada cliente</p>
-                <p data-i18n="strip.s2">Toalha quente &amp; óleos aromáticos</p>
-                <p data-i18n="strip.s3">Café expresso &amp; ambiente climatizado</p>
-                <p data-i18n="strip.s4">Pagamento Multicaixa ou Cash</p>
+        <!-- KINETIC MARQUEE -->
+        <section class="marquee-band" aria-label="Padrão Vértice">
+            <div class="marquee-track">
+                <div class="marquee-group" data-i18n-html="marquee.text">
+                    <span>FADE NAVALHADO DE PRECISÃO</span><i>✦</i>
+                    <span>TOALHA QUENTE &amp; ÓLEO DE ARGÃO</span><i>✦</i>
+                    <span>CAFÉ EXPRESSO DE CORTESIA</span><i>✦</i>
+                    <span>HORA MARCADA SEM ESPERA</span><i>✦</i>
+                </div>
+                <div class="marquee-group" aria-hidden="true" data-i18n-html="marquee.text">
+                    <span>FADE NAVALHADO DE PRECISÃO</span><i>✦</i>
+                    <span>TOALHA QUENTE &amp; ÓLEO DE ARGÃO</span><i>✦</i>
+                    <span>CAFÉ EXPRESSO DE CORTESIA</span><i>✦</i>
+                    <span>HORA MARCADA SEM ESPERA</span><i>✦</i>
+                </div>
             </div>
         </section>
 
-        <section class="section services-section" id="servicos">
+        <!-- ACT 02: INTERACTIVE SERVICE LEDGER + LIVE BOOKING CALCULATOR -->
+        <section class="ledger-section" id="rituais">
             <div class="container">
-                <div class="section-head">
+                <div class="section-head reveal">
                     <div>
-                        <p class="eyebrow" data-i18n="services.eyebrow">Preçário transparente</p>
-                        <h2 data-i18n-html="services.title">Serviços pensados ao <em>milímetro.</em></h2>
+                        <p class="eyebrow" data-i18n="menu.eyebrow">Carta de Rituais · Seleção Direta</p>
+                        <h2 data-i18n-html="menu.title">Seleciona os serviços,<br><em>vê o total ao segundo.</em></h2>
                     </div>
-                    <p class="section-sub" data-i18n="services.sub">Toca em qualquer serviço para o adicionar à tua marcação. O valor total em Kz atualiza automaticamente.</p>
+                    <p class="head-note" data-i18n="menu.lead">Toca em qualquer ritual para adicionar ou remover da tua marcação. O resumo vai pronto para o WhatsApp.</p>
                 </div>
 
-                <div class="filter-pills" role="toolbar" aria-label="Filtrar serviços">
-                    <button type="button" class="filter-btn is-active" data-filter="all" aria-pressed="true" data-i18n="filter.all">Todos</button>
-                    <button type="button" class="filter-btn" data-filter="cabelo" aria-pressed="false" data-i18n="filter.hair">Cabelo</button>
-                    <button type="button" class="filter-btn" data-filter="barba" aria-pressed="false" data-i18n="filter.beard">Barba</button>
-                    <button type="button" class="filter-btn" data-filter="combo" aria-pressed="false" data-i18n="filter.combo">Combos VIP</button>
-                </div>
-
-                <div class="services-grid" id="services-grid"></div>
-            </div>
-        </section>
-
-        <section class="section team-section" id="equipa">
-            <div class="container">
-                <div class="section-head">
-                    <div>
-                        <p class="eyebrow" data-i18n="team.eyebrow">Mestres da casa</p>
-                        <h2 data-i18n-html="team.title">Escolhe o teu <em>barbeiro.</em></h2>
-                    </div>
-                    <p class="section-sub" data-i18n="team.sub">Profissionais experientes em cortes afro, fades geométricos, tesoura clássica e barba terapia.</p>
-                </div>
-
-                <div class="barbers-grid">
-                    <article class="barber-card">
-                        <div class="barber-photo">
-                            <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=800&q=80" alt="Mateus Kiala, Master Barber" loading="lazy">
-                        </div>
-                        <div class="barber-info">
-                            <span data-i18n="team.b1Role">Fundador &amp; Master Barber</span>
-                            <h3>Mateus Kiala</h3>
-                            <p data-i18n="team.b1Desc">Especialista em skin fade, linhas precisas e visagismo executivo.</p>
-                            <button type="button" class="pick-barber-btn" data-pick-barber="Mateus Kiala" data-i18n="team.b1Cta">Marcar com Mateus →</button>
-                        </div>
-                    </article>
-
-                    <article class="barber-card">
-                        <div class="barber-photo">
-                            <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=800&q=80" alt="Daniel Tavares, Barbeiro Sénior" loading="lazy">
-                        </div>
-                        <div class="barber-info">
-                            <span data-i18n="team.b2Role">Barbeiro Sénior</span>
-                            <h3>Daniel Tavares</h3>
-                            <p data-i18n="team.b2Desc">Referência em barba terapia com toalha quente e cortes clássicos à tesoura.</p>
-                            <button type="button" class="pick-barber-btn" data-pick-barber="Daniel Tavares" data-i18n="team.b2Cta">Marcar com Daniel →</button>
-                        </div>
-                    </article>
-
-                    <article class="barber-card">
-                        <div class="barber-photo">
-                            <img src="https://images.unsplash.com/photo-1517832606299-7ae9b720a186?auto=format&fit=crop&w=800&q=80" alt="Bruno Domingos, Especialista em Degradê" loading="lazy">
-                        </div>
-                        <div class="barber-info">
-                            <span data-i18n="team.b3Role">Especialista em Degradê</span>
-                            <h3>Bruno Domingos</h3>
-                            <p data-i18n="team.b3Desc">Taper fade, desenhos subtis, pigmentação natural e cuidado capilar.</p>
-                            <button type="button" class="pick-barber-btn" data-pick-barber="Bruno Domingos" data-i18n="team.b3Cta">Marcar com Bruno →</button>
-                        </div>
-                    </article>
-                </div>
-            </div>
-        </section>
-
-        <section class="section gallery-section" id="galeria">
-            <div class="container">
-                <div class="section-head">
-                    <div>
-                        <p class="eyebrow" data-i18n="gallery.eyebrow">O espaço</p>
-                        <h2 data-i18n-html="gallery.title">Um refúgio masculino no <em>coração de Talatona.</em></h2>
-                    </div>
-                    <p class="section-sub" data-i18n="gallery.sub">Cadeiras clássicas, música escolhida a dedo e o cuidado de um clube privado.</p>
-                </div>
-
-                <div class="gallery-bento">
-                    <figure class="bento-wide">
-                        <img src="https://images.unsplash.com/photo-1585747860715-2ba37e788b70?auto=format&fit=crop&w=1400&q=82" alt="Interior elegante da Vértice Barbearia" loading="lazy">
-                        <figcaption data-i18n="gallery.c1">Lounge climatizado · Talatona</figcaption>
-                    </figure>
-                    <figure>
-                        <img src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=900&q=80" alt="Ritual de barba terapia" loading="lazy">
-                        <figcaption data-i18n="gallery.c2">Ritual toalha quente</figcaption>
-                    </figure>
-                    <figure>
-                        <img src="https://images.unsplash.com/photo-1595475884562-073c30d45670?auto=format&fit=crop&w=900&q=80" alt="Acabamento de precisão" loading="lazy">
-                        <figcaption data-i18n="gallery.c3">Acabamento editorial</figcaption>
-                    </figure>
-                </div>
-            </div>
-        </section>
-
-        <section class="section booking-section" id="marcar">
-            <div class="container booking-grid">
-                <div class="booking-summary-col">
-                    <p class="eyebrow" data-i18n="book.eyebrow">Marcação direta</p>
-                    <h2 data-i18n-html="book.title">Reserva a tua cadeira <em>sem telefonemas.</em></h2>
-                    <p class="booking-copy" data-i18n="book.copy">Seleciona os serviços, escolhe o horário que te dá jeito e envia o pedido pronto no WhatsApp. Confirmamos em minutos.</p>
-
-                    <div class="selected-box">
-                        <div class="selected-head">
-                            <span data-i18n="book.selectedTitle">Serviços escolhidos</span>
-                            <button type="button" class="clear-btn" id="clear-services" data-i18n="book.clear">Limpar</button>
-                        </div>
-                        <ul class="selected-list" id="selected-list"></ul>
-                        <div class="selected-totals">
-                            <div>
-                                <small data-i18n="book.duration">Tempo estimado</small>
-                                <strong id="total-duration">40 min</strong>
+                <div class="ledger-split">
+                    <div class="ledger-preview-col">
+                        <div class="ledger-sticky">
+                            <div class="preview-frame" id="ledger-preview-frame">
+                                <img id="ledger-preview-img" src="https://images.unsplash.com/photo-1621605815971-fbc98d665033?auto=format&fit=crop&w=900&q=82" alt="Pré-visualização do serviço">
+                                <div class="preview-overlay">
+                                    <span id="ledger-preview-num">01</span>
+                                    <span id="ledger-preview-dur">40 min</span>
+                                </div>
                             </div>
-                            <div class="total-price-wrap">
-                                <small data-i18n="book.total">Total estimado</small>
-                                <strong id="total-price">6.500 Kz</strong>
+                            <div class="ledger-summary-box">
+                                <div class="summary-top">
+                                    <span data-i18n="summary.selected">Ritual selecionado</span>
+                                    <strong id="summary-count">1 serviço</strong>
+                                </div>
+                                <div class="summary-total-row">
+                                    <span data-i18n="summary.total">Total estimado</span>
+                                    <strong class="summary-price" id="summary-total">6.500 Kz</strong>
+                                </div>
+                                <a class="btn btn-gold btn-block" href="#marcar" data-i18n="summary.cta">Confirmar no WhatsApp →</a>
                             </div>
                         </div>
                     </div>
 
-                    <div class="location-card">
-                        <strong>Vértice Barbearia · Luanda</strong>
-                        <p>Via S8, Condomínio Talatona Plaza, Loja 12 — Luanda</p>
-                        <p data-i18n="book.hours">Seg–Sex: 08h30–20h00 · Sáb: 08h00–19h00</p>
+                    <div class="ledger-list" id="service-ledger"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ACT 03: MANIFESTO + MASTER BARBERS ASYMMETRIC SPREAD -->
+        <section class="masters-section" id="mestres">
+            <div class="container">
+                <div class="manifesto-type reveal" data-i18n-html="manifesto.lines">
+                    <span>SEM PRESSA.</span>
+                    <span class="serif-line">Lâmina cirúrgica.</span>
+                    <span>PRESENÇA IMPECÁVEL.</span>
+                </div>
+
+                <div class="section-head reveal">
+                    <div>
+                        <p class="eyebrow" data-i18n="barbers.eyebrow">Equipa Residente</p>
+                        <h2 data-i18n-html="barbers.title">Escolhe o teu <em>Master Barber.</em></h2>
+                    </div>
+                    <p class="head-note" data-i18n="barbers.lead">Clica num especialista para o pré-selecionar automaticamente na tua reserva.</p>
+                </div>
+
+                <div class="masters-grid" id="masters-grid"></div>
+            </div>
+        </section>
+
+        <!-- ACT 04: OVERLAPPING CLUB ATMOSPHERE SPREAD -->
+        <section class="club-section" id="clube">
+            <div class="container club-grid">
+                <div class="club-visual reveal">
+                    <div class="club-photo-main" data-parallax="0.06">
+                        <img src="https://images.unsplash.com/photo-1585747860715-2ba37e788b70?auto=format&fit=crop&w=1200&q=82" alt="Interior escuro e sofisticado da Vértice Barbearia" loading="lazy">
+                    </div>
+                    <div class="club-photo-inset" data-parallax="-0.05">
+                        <img src="https://images.unsplash.com/photo-1595475884562-073c30d45670?auto=format&fit=crop&w=700&q=80" alt="Acabamento com precisão" loading="lazy">
                     </div>
                 </div>
 
-                <form class="booking-form" id="booking-form" novalidate>
-                    <div class="form-row">
-                        <label for="client-name" data-i18n="form.name">O teu nome</label>
-                        <input id="client-name" type="text" name="name" placeholder="Ex.: João Manuel" data-i18n-placeholder="form.namePh" required autocomplete="name">
+                <div class="club-copy reveal">
+                    <p class="eyebrow" data-i18n="club.eyebrow">O Espaço · Talatona</p>
+                    <h2 data-i18n-html="club.title">Mais do que um corte.<br><em>A tua pausa da semana.</em></h2>
+                    <p data-i18n="club.p1">Poltronas em pele italiana, iluminação quente, jazz suave e espresso moído na hora. Cada marcação tem tempo reservado sem filas nem ruído.</p>
+                    <div class="club-metrics">
+                        <div><strong>4.9★</strong><span data-i18n="club.m1">Avaliação clientes</span></div>
+                        <div><strong>0 min</strong><span data-i18n="club.m2">Tempo de espera</span></div>
+                        <div><strong>100%</strong><span data-i18n="club.m3">Esterilizado</span></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ACT 05: FULL-BLEED LE CERCLE GLASSMORPHISM BOOKING ATELIER -->
+        <section class="booking-atelier" id="marcar">
+            <div class="atelier-bg" aria-hidden="true">
+                <img src="https://images.unsplash.com/photo-1585747860715-2ba37e788b70?auto=format&fit=crop&w=1400&q=82" alt="" data-parallax="0.05">
+                <div class="atelier-scrim"></div>
+            </div>
+
+            <div class="container atelier-grid">
+                <div class="atelier-copy reveal">
+                    <p class="eyebrow" data-i18n="book.eyebrow">Reserva Direta · WhatsApp</p>
+                    <h2 data-i18n-html="book.title">Garante a tua cadeira <em>em segundos.</em></h2>
+                    <p class="atelier-lead" data-i18n="book.lead">O teu ritual e total já estão calculados. Escolhe dia, hora e barbeiro para abrir a confirmação pronta no WhatsApp.</p>
+
+                    <div class="selected-ticket">
+                        <div class="ticket-head">
+                            <span data-i18n="ticket.label">RESUMO DO RITUAL</span>
+                            <strong id="ticket-total">6.500 Kz</strong>
+                        </div>
+                        <ul class="ticket-list" id="ticket-list"></ul>
+                    </div>
+                </div>
+
+                <form class="atelier-form reveal" id="booking-form" novalidate>
+                    <div class="form-head">
+                        <span data-i18n="form.kicker">MARCAÇÃO VIP</span>
+                        <h3 data-i18n="form.heading">Os teus dados</h3>
                     </div>
 
-                    <div class="form-two-col">
-                        <div class="form-row">
-                            <label for="barber-select" data-i18n="form.barber">Barbeiro preferido</label>
-                            <select id="barber-select" name="barber">
-                                <option value="Qualquer disponível" data-i18n="form.anyBarber">Qualquer disponível</option>
+                    <div class="field">
+                        <label for="b-name" data-i18n="form.nameLabel">O teu nome</label>
+                        <input id="b-name" name="name" type="text" placeholder="Ex.: Carlos Manuel" data-i18n-placeholder="form.namePlaceholder" required autocomplete="name">
+                    </div>
+
+                    <div class="field-row">
+                        <div class="field">
+                            <label for="b-barber" data-i18n="form.barberLabel">Master Barber</label>
+                            <select id="b-barber" name="barber">
+                                <option value="Qualquer especialista disponível" data-i18n="form.anyBarber">Qualquer disponível</option>
                                 <option value="Mateus Kiala">Mateus Kiala</option>
                                 <option value="Daniel Tavares">Daniel Tavares</option>
                                 <option value="Bruno Domingos">Bruno Domingos</option>
                             </select>
                         </div>
-                        <div class="form-row">
-                            <label for="booking-day" data-i18n="form.day">Dia pretendido</label>
-                            <select id="booking-day" name="day">
-                                <option value="Hoje" data-i18n="form.d0">Hoje</option>
-                                <option value="Amanhã" data-i18n="form.d1">Amanhã</option>
-                                <option value="Sexta-feira" data-i18n="form.d2">Sexta-feira</option>
-                                <option value="Sábado" data-i18n="form.d3">Sábado</option>
-                                <option value="Próxima semana" data-i18n="form.d4">Próxima semana</option>
+                        <div class="field">
+                            <label for="b-day" data-i18n="form.dayLabel">Dia preferido</label>
+                            <select id="b-day" name="day">
+                                <option value="Hoje" data-i18n="form.today">Hoje</option>
+                                <option value="Amanhã" data-i18n="form.tomorrow">Amanhã</option>
+                                <option value="Sexta-feira" data-i18n="form.friday">Sexta-feira</option>
+                                <option value="Sábado" data-i18n="form.saturday">Sábado</option>
                             </select>
                         </div>
                     </div>
 
-                    <div class="form-row">
-                        <span class="field-label" data-i18n="form.time">Horário preferido</span>
-                        <div class="time-slots" id="time-slots" role="radiogroup" aria-label="Horário preferido">
-                            <button type="button" class="slot-btn" data-time="09:00">09:00</button>
-                            <button type="button" class="slot-btn is-active" data-time="11:00">11:00</button>
-                            <button type="button" class="slot-btn" data-time="14:00">14:00</button>
-                            <button type="button" class="slot-btn" data-time="16:30">16:30</button>
-                            <button type="button" class="slot-btn" data-time="18:30">18:30</button>
-                        </div>
+                    <div class="field">
+                        <label for="b-time" data-i18n="form.timeLabel">Horário preferido</label>
+                        <select id="b-time" name="time">
+                            <option value="10:00">10:00</option>
+                            <option value="12:30">12:30</option>
+                            <option value="15:00">15:00</option>
+                            <option value="17:30">17:30</option>
+                            <option value="19:30">19:30</option>
+                        </select>
                     </div>
 
-                    <div class="form-row">
-                        <label for="client-notes" data-i18n="form.notes">Observação (opcional)</label>
-                        <input id="client-notes" type="text" name="notes" placeholder="Ex.: Degradê baixo, barba alinhada..." data-i18n-placeholder="form.notesPh">
-                    </div>
+                    <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
 
-                    <p class="form-feedback" id="form-feedback" role="status" aria-live="polite"></p>
-
-                    <button type="submit" class="btn btn-whatsapp btn-block">
-                        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.49 0 .15 5.34.15 11.91c0 2.1.55 4.15 1.59 5.95L0 24l6.33-1.66a11.87 11.87 0 0 0 5.73 1.46h.01c6.57 0 11.91-5.34 11.91-11.91 0-3.18-1.24-6.17-3.46-8.41ZM12.07 21.8h-.01a9.87 9.87 0 0 1-5.04-1.38l-.36-.21-3.76.99 1-3.66-.24-.38a9.84 9.84 0 0 1-1.51-5.25c0-5.46 4.44-9.9 9.91-9.9 2.64 0 5.13 1.03 7 2.9a9.84 9.84 0 0 1 2.9 7c0 5.46-4.44 9.89-9.89 9.89Zm5.43-7.41c-.3-.15-1.76-.87-2.04-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.25-.46-2.38-1.47-.88-.78-1.47-1.75-1.64-2.04-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.22 3.08.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35Z"/></svg>
+                    <button type="submit" class="btn btn-whatsapp btn-block magnetic">
+                        <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.49 0 .15 5.34.15 11.91c0 2.1.55 4.15 1.59 5.95L0 24l6.33-1.66a11.87 11.87 0 0 0 5.73 1.46h.01c6.57 0 11.91-5.34 11.91-11.91 0-3.18-1.24-6.17-3.46-8.41ZM12.07 21.8h-.01a9.87 9.87 0 0 1-5.04-1.38l-.36-.21-3.76.99 1-3.66-.24-.38a9.84 9.84 0 0 1-1.51-5.25c0-5.46 4.44-9.9 9.91-9.9 2.64 0 5.13 1.03 7 2.9a9.84 9.84 0 0 1 2.9 7c0 5.46-4.44 9.89-9.89 9.89Zm5.43-7.41c-.3-.15-1.76-.87-2.04-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.25-.46-2.38-1.47-.88-.78-1.47-1.75-1.64-2.04-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.22 3.08.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35Z"/></svg>
                         <span data-i18n="form.submit">Confirmar Marcação no WhatsApp</span>
                     </button>
                 </form>
@@ -376,11 +351,12 @@
 
     <footer class="site-footer">
         <div class="container footer-inner">
-            <p><strong>Vértice Barbearia</strong> · Talatona, Luanda</p>
-            <span><span data-i18n="footer.by">Demo criada por</span> <a href="https://clutchjcs26.github.io/portfolio/" target="_blank" rel="noopener noreferrer">Clutch.jcs Solutions</a> · WhatsApp +244 959 863 822</span>
+            <span><strong>Vértice Barbearia</strong> · Talatona &amp; Miramar, Luanda</span>
+            <span data-i18n-html="footer.credit">Demo interativa por <a href="https://clutchjcs26.github.io/portfolio/" target="_blank" rel="noopener noreferrer">Clutch.jcs Solutions</a></span>
         </div>
     </footer>
 
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
     <script src="script.js"></script>
 </body>
 </html>
