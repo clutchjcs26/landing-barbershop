@@ -12,7 +12,7 @@ const I18N = {
         "hero.title": "Precisão na lâmina, <em>presença impecável.</em>",
         "hero.lead": "Barbearia de assinatura para quem valoriza acabamento limpo, toalha quente e atendimento pontual — sem filas de espera. Escolhe o serviço e marca em 30 segundos pelo WhatsApp.",
         "hero.ctaPrimary": "Marcar no WhatsApp",
-        "hero.ctaSecondary": "Ver preçário em Kz",
+        "hero.ctaSecondary": "Ver preçário",
         "hero.m1": "Avaliação média",
         "hero.m2": "Cortes desde",
         "hero.m3": "Espera com hora",
@@ -27,7 +27,7 @@ const I18N = {
         "strip.s4": "Pagamento Multicaixa ou Cash",
         "services.eyebrow": "Preçário transparente",
         "services.title": "Serviços pensados ao <em>milímetro.</em>",
-        "services.sub": "Toca em qualquer serviço para o adicionar à tua marcação. O valor total em Kz atualiza automaticamente.",
+        "services.sub": "Toca em qualquer serviço para o adicionar à tua marcação. O valor total atualiza automaticamente.",
         "filter.all": "Todos",
         "filter.hair": "Cabelo",
         "filter.beard": "Barba",
@@ -101,7 +101,7 @@ const I18N = {
         "hero.title": "Razor precision, <em>unmistakable presence.</em>",
         "hero.lead": "A signature barbershop for men who value sharp lineups, hot-towel rituals, and punctual service — zero waiting lines. Pick your services and book in 30 seconds on WhatsApp.",
         "hero.ctaPrimary": "Book on WhatsApp",
-        "hero.ctaSecondary": "View Kz price list",
+        "hero.ctaSecondary": "View price list",
         "hero.m1": "Average rating",
         "hero.m2": "Cuts from",
         "hero.m3": "Wait with booking",
@@ -116,7 +116,7 @@ const I18N = {
         "strip.s4": "Multicaixa card or Cash",
         "services.eyebrow": "Transparent menu",
         "services.title": "Grooming crafted to the <em>millimeter.</em>",
-        "services.sub": "Tap any service to add it to your booking. Your estimated total in Kz updates live.",
+        "services.sub": "Tap any service to add it to your booking. Your estimated total updates live.",
         "filter.all": "All",
         "filter.hair": "Hair",
         "filter.beard": "Beard",
@@ -191,21 +191,38 @@ const SERVICES = [
 ];
 
 const STAGE_ITEMS = [
-    { serviceId: "fade", price: "6.500 Kz", duration: "40 min", accent: "#d4af68", glow: "rgba(212, 175, 104, 0.25)", image: "https://images.unsplash.com/photo-1621605815971-fbc98d665033?auto=format&fit=crop&w=1200&q=82", pt: { tag: "Mais pedido", title: "Fade Navalhado", desc: "Degradê limpo na navalha, contorno cirúrgico e finalização com pomada mate." }, en: { tag: "Most requested", title: "Razor Skin Fade", desc: "Clean razor fade, sharp contours, and refined matte styling." } },
-    { serviceId: "barba", price: "5.000 Kz", duration: "30 min", accent: "#c97b4b", glow: "rgba(201, 123, 75, 0.24)", image: "https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=1200&q=82", pt: { tag: "Ritual clássico", title: "Barba Terapia", desc: "Toalha quente aromática, navalha de precisão e hidratação com óleo de argão." }, en: { tag: "Classic ritual", title: "Beard Therapy", desc: "Aromatic hot towel, straight-razor precision, and argan oil conditioning." } },
-    { serviceId: "combo-exec", price: "10.500 Kz", duration: "65 min", accent: "#e5c37f", glow: "rgba(229, 195, 127, 0.25)", image: "https://images.unsplash.com/photo-1585747860715-2ba37e788b70?auto=format&fit=crop&w=1200&q=82", pt: { tag: "Melhor valor", title: "Combo Executivo", desc: "Fade navalhado + barba terapia + lavagem capilar num só ritual." }, en: { tag: "Best value", title: "Executive Combo", desc: "Razor skin fade + hot-towel beard therapy + wash in one session." } },
-    { serviceId: "combo-vip", price: "14.500 Kz", duration: "85 min", accent: "#8fb996", glow: "rgba(143, 185, 150, 0.23)", image: "https://images.unsplash.com/photo-1517832606299-7ae9b720a186?auto=format&fit=crop&w=1200&q=82", pt: { tag: "Experiência completa", title: "Ritual Vértice VIP", desc: "Corte + barba terapia + máscara facial purificante + café expresso." }, en: { tag: "Full experience", title: "Vértice VIP Ritual", desc: "Cut + beard therapy + purifying mask + complimentary espresso." } },
+    { serviceId: "fade", priceAoa: 6500, duration: "40 min", accent: "#d4af68", glow: "rgba(212, 175, 104, 0.25)", image: "https://images.unsplash.com/photo-1621605815971-fbc98d665033?auto=format&fit=crop&w=1200&q=82", pt: { tag: "Mais pedido", title: "Fade Navalhado", desc: "Degradê limpo na navalha, contorno cirúrgico e finalização com pomada mate." }, en: { tag: "Most requested", title: "Razor Skin Fade", desc: "Clean razor fade, sharp contours, and refined matte styling." } },
+    { serviceId: "barba", priceAoa: 5000, duration: "30 min", accent: "#c97b4b", glow: "rgba(201, 123, 75, 0.24)", image: "https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=1200&q=82", pt: { tag: "Ritual clássico", title: "Barba Terapia", desc: "Toalha quente aromática, navalha de precisão e hidratação com óleo de argão." }, en: { tag: "Classic ritual", title: "Beard Therapy", desc: "Aromatic hot towel, straight-razor precision, and argan oil conditioning." } },
+    { serviceId: "combo-exec", priceAoa: 10500, duration: "65 min", accent: "#e5c37f", glow: "rgba(229, 195, 127, 0.25)", image: "https://images.unsplash.com/photo-1585747860715-2ba37e788b70?auto=format&fit=crop&w=1200&q=82", pt: { tag: "Melhor valor", title: "Combo Executivo", desc: "Fade navalhado + barba terapia + lavagem capilar num só ritual." }, en: { tag: "Best value", title: "Executive Combo", desc: "Razor skin fade + hot-towel beard therapy + wash in one session." } },
+    { serviceId: "combo-vip", priceAoa: 14500, duration: "85 min", accent: "#8fb996", glow: "rgba(143, 185, 150, 0.23)", image: "https://images.unsplash.com/photo-1517832606299-7ae9b720a186?auto=format&fit=crop&w=1200&q=82", pt: { tag: "Experiência completa", title: "Ritual Vértice VIP", desc: "Corte + barba terapia + máscara facial purificante + café expresso." }, en: { tag: "Full experience", title: "Vértice VIP Ritual", desc: "Cut + beard therapy + purifying mask + complimentary espresso." } },
 ];
+
+const CURRENCIES = {
+    AOA: { rate: 1, format: (v) => `${Math.round(v).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".")} Kz` },
+    USD: { rate: 920, format: (v) => `$${Math.max(1, Math.round(v)).toLocaleString("en-US")}` },
+    EUR: { rate: 1000, format: (v) => `€${Math.max(1, Math.round(v)).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".")}` },
+    BRL: { rate: 160, format: (v) => `R$ ${Math.max(5, Math.round(v / 5) * 5).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".")}` },
+};
 
 const selectedIds = new Set(["fade"]);
 let currentLang = "pt";
+let currentCurrency = "AOA";
+let manualCurrency = false;
 let activeStage = 0;
 let activeImgSlot = "a";
 let activeFilter = "all";
 let selectedTime = "11:00";
 
 function formatKz(value) {
-    return `${value.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".")} Kz`;
+    if (value === 0) return currentCurrency === "AOA" ? "0 Kz" : currentCurrency === "USD" ? "$0" : currentCurrency === "EUR" ? "€0" : "R$ 0";
+    const cfg = CURRENCIES[currentCurrency] || CURRENCIES.AOA;
+    return cfg.format(value / cfg.rate);
+}
+
+function updateMoneyNodes() {
+    document.querySelectorAll("[data-money-aoa]").forEach((el) => {
+        el.textContent = formatKz(Number(el.dataset.moneyAoa));
+    });
 }
 
 const stageCounter = document.getElementById("stage-counter");
@@ -230,7 +247,7 @@ function setStage(index, swapImg = true) {
     stageTag.textContent = copy.tag;
     stageTitle.textContent = copy.title;
     stageDesc.textContent = copy.desc;
-    stagePrice.textContent = item.price;
+    stagePrice.textContent = formatKz(item.priceAoa);
     stageDuration.textContent = item.duration;
 
     const current = activeImgSlot === "a" ? stageImgA : stageImgB;
@@ -311,7 +328,7 @@ function renderSelection() {
     const chosen = SERVICES.filter((s) => selectedIds.has(s.id));
     if (chosen.length === 0) {
         selectedList.innerHTML = `<li><span>${dict.emptySelection}</span></li>`;
-        totalPriceEl.textContent = "0 Kz";
+        totalPriceEl.textContent = formatKz(0);
         totalDurationEl.textContent = "—";
         headerCountEl.hidden = true;
         return;
@@ -363,10 +380,26 @@ document.querySelectorAll(".slot-btn").forEach((btn) => {
     });
 });
 
-/* Language Switcher */
-function setLanguage(lang) {
+/* Currency & Language Switcher */
+function setCurrency(cur, isUserAction = false) {
+    if (!CURRENCIES[cur]) return;
+    currentCurrency = cur;
+    if (isUserAction) manualCurrency = true;
+    document.querySelectorAll("[data-currency-select]").forEach((sel) => { sel.value = cur; });
+    updateMoneyNodes();
+    renderServices();
+    renderSelection();
+    setStage(activeStage, false);
+    try { localStorage.setItem("vertice_currency", cur); } catch {}
+}
+
+function setLanguage(lang, isUserClick = false) {
     if (!I18N[lang]) return;
     currentLang = lang;
+    if (isUserClick) {
+        if (lang === "en" && currentCurrency === "AOA") setCurrency("USD", false);
+        else if (lang === "pt" && !manualCurrency && currentCurrency === "USD") setCurrency("AOA", false);
+    }
     const dict = I18N[lang];
     document.documentElement.lang = lang === "pt" ? "pt-AO" : "en";
     document.title = dict.pageTitle;
@@ -390,6 +423,7 @@ function setLanguage(lang) {
         btn.setAttribute("aria-pressed", String(on));
     });
 
+    updateMoneyNodes();
     renderServices();
     renderSelection();
     setStage(activeStage, false);
@@ -398,7 +432,10 @@ function setLanguage(lang) {
 }
 
 document.querySelectorAll(".lang-btn").forEach((btn) => {
-    btn.addEventListener("click", () => setLanguage(btn.dataset.lang));
+    btn.addEventListener("click", () => setLanguage(btn.dataset.lang, true));
+});
+document.querySelectorAll("[data-currency-select]").forEach((sel) => {
+    sel.addEventListener("change", () => setCurrency(sel.value, true));
 });
 
 /* Booking Form -> WhatsApp */
@@ -477,8 +514,17 @@ document.querySelectorAll("[data-drawer-close]").forEach((el) => el.addEventList
 document.addEventListener("keydown", (e) => { if (e.key === "Escape" && mobileDrawer.classList.contains("is-open")) closeDrawer(); });
 
 try {
+    const params = new URLSearchParams(window.location.search);
+    const pLang = (params.get("lang") || "").toLowerCase();
+    const pCur = (params.get("cur") || "").toUpperCase();
     const saved = localStorage.getItem("vertice_lang");
-    if (saved === "en" || saved === "pt") currentLang = saved;
+    const savedCur = localStorage.getItem("vertice_currency");
+    if (pLang === "en" || pLang === "pt") currentLang = pLang;
+    else if (saved === "en" || saved === "pt") currentLang = saved;
+    if (CURRENCIES[pCur]) { currentCurrency = pCur; manualCurrency = true; }
+    else if (CURRENCIES[savedCur]) currentCurrency = savedCur;
+    else if (currentLang === "en") currentCurrency = "USD";
 } catch {}
 
-setLanguage(currentLang);
+setCurrency(currentCurrency, false);
+setLanguage(currentLang, false);

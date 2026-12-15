@@ -31,6 +31,12 @@
             </nav>
 
             <div class="header-actions">
+                <select class="currency-select" data-currency-select aria-label="Moeda / Currency">
+                    <option value="AOA">Kz</option>
+                    <option value="USD">US$</option>
+                    <option value="EUR">€ EUR</option>
+                    <option value="BRL">R$ BRL</option>
+                </select>
                 <div class="lang-switch" role="group" aria-label="Idioma / Language">
                     <button type="button" class="lang-btn is-active" data-lang="pt" aria-pressed="true">PT</button>
                     <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
@@ -70,9 +76,17 @@
             <a href="#marcar" data-drawer-close data-i18n="nav.book">Marcar Hora</a>
         </nav>
         <div class="drawer-foot">
-            <div class="lang-switch lang-switch--drawer" role="group" aria-label="Idioma / Language">
-                <button type="button" class="lang-btn is-active" data-lang="pt" aria-pressed="true">PT</button>
-                <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+            <div class="drawer-controls">
+                <div class="lang-switch lang-switch--drawer" role="group" aria-label="Idioma / Language">
+                    <button type="button" class="lang-btn is-active" data-lang="pt" aria-pressed="true">PT</button>
+                    <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+                </div>
+                <select class="currency-select" data-currency-select aria-label="Moeda / Currency">
+                    <option value="AOA">Kz (AOA)</option>
+                    <option value="USD">US$ (USD)</option>
+                    <option value="EUR">€ (EUR)</option>
+                    <option value="BRL">R$ (BRL)</option>
+                </select>
             </div>
             <a class="btn btn-whatsapp btn-block" href="#marcar" data-drawer-close data-i18n="hero.ctaPrimary">Marcar no WhatsApp</a>
         </div>
@@ -108,7 +122,7 @@
                             <span data-i18n="hero.m1">Avaliação média</span>
                         </div>
                         <div>
-                            <strong>4.500 Kz</strong>
+                            <strong data-money-aoa="4500">4.500 Kz</strong>
                             <span data-i18n="hero.m2">Cortes desde</span>
                         </div>
                         <div>
