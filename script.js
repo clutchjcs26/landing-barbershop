@@ -237,20 +237,24 @@ function renderLedger() {
     });
 
     const chosen = SERVICES.filter((s) => selectedIds.has(s.id));
-    const totalAoa = chosen.reduce((acc, s) => acc + s.priceAoa, 0);
+    const c = CURRENCIES[currentCur];
+    const totalConverted = chosen.reduce((acc, s) => acc + Math.round(s.priceAoa * c.rate), 0);
+    const totalText = c.fmt(totalConverted);
     document.getElementById("summary-count").textContent = `${chosen.length} ${chosen.length === 1 ? dict.svcSingular : dict.svcPlural}`;
-    document.getElementById("summary-total").textContent = formatPrice(totalAoa);
-    document.getElementById("ticket-total").textContent = formatPrice(totalAoa);
+    document.getElementById("summary-total").textContent = totalText;
+    document.getElementById("ticket-total").textContent = totalText;
     document.getElementById("ticket-list").innerHTML = chosen.length
         ? chosen.map((s) => `<li><span>${s[currentLang].name} (${s.dur})</span><strong>${formatPrice(s.priceAoa)}</strong></li>`).join("")
         : `<li><span>${dict.errEmpty}</span></li>`;
+    if (typeof updateFloatingBar === "function") updateFloatingBar();
     bindCursorTargets();
 }
 
 const mastersGrid = document.getElementById("masters-grid");
 function renderBarbers() {
+    const pickCursor = currentLang === "en" ? "SELECT" : "ESCOLHER";
     mastersGrid.innerHTML = BARBERS.map((b) => `
-        <button type="button" class="master-card${pickedBarber === b.name ? " is-picked" : ""}" data-barber="${b.name}" data-cursor="ESCOLHER">
+        <button type="button" class="master-card${pickedBarber === b.name ? " is-picked" : ""}" data-barber="${b.name}" data-cursor="${pickCursor}">
             <div class="master-photo"><img src="${b.img}" alt="${b.name}" loading="lazy"></div>
             <div class="master-info"><span class="master-role">${b[currentLang].role}</span><h3>${b.name}</h3><p>${b[currentLang].spec}</p></div>
         </button>
@@ -301,9 +305,10 @@ bookingForm.addEventListener("submit", (e) => {
     formStatus.classList.remove("is-error");
     if (!name) { formStatus.textContent = dict.errName; formStatus.classList.add("is-error"); return; }
     if (!chosen.length) { formStatus.textContent = dict.errEmpty; formStatus.classList.add("is-error"); return; }
-    const totalAoa = chosen.reduce((a, s) => a + s.priceAoa, 0);
+    const c = CURRENCIES[currentCur];
+    const totalConverted = chosen.reduce((a, s) => a + Math.round(s.priceAoa * c.rate), 0);
     const itemsText = chosen.map((s) => `• ${s[currentLang].name} (${formatPrice(s.priceAoa)})`).join("\n");
-    const msg = `${dict.waHead}\n\n${dict.waName}: ${name}\n${dict.waBarber}: ${bookingForm.elements.barber.value}\n${dict.waWhen}: ${bookingForm.elements.day.value} · ${bookingForm.elements.time.value}\n\n${dict.waItems}:\n${itemsText}\n\n${dict.waTotal}: ${formatPrice(totalAoa)}`;
+    const msg = `${dict.waHead}\n\n${dict.waName}: ${name}\n${dict.waBarber}: ${bookingForm.elements.barber.value}\n${dict.waWhen}: ${bookingForm.elements.day.value} · ${bookingForm.elements.time.value}\n\n${dict.waItems}:\n${itemsText}\n\n${dict.waTotal}: ${c.fmt(totalConverted)}`;
     formStatus.textContent = dict.okWa;
     window.open(`https://wa.me/244959863822?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
 });
@@ -331,8 +336,8 @@ const bookingSec = document.getElementById("marcar");
 function updateFloatingBar() {
     if (!floatingBar) return;
     const pastHero = window.scrollY > Math.min(340, window.innerHeight * 0.45);
-    const inBooking = bookingSec ? bookingSec.getBoundingClientRect().top < window.innerHeight * 0.72 : false;
-    floatingBar.classList.toggle("is-shown", pastHero && !inBooking);
+    const inOrPastBooking = bookingSec ? bookingSec.getBoundingClientRect().top < window.innerHeight * 0.85 : false;
+    floatingBar.classList.toggle("is-shown", pastHero && !inOrPastBooking && selectedIds.size > 0);
 }
 window.addEventListener("scroll", () => {
     const st = window.scrollY;
@@ -353,7 +358,22 @@ const cursorEl = document.getElementById("custom-cursor");
 const cursorLabel = document.getElementById("cursor-label");
 if (finePointer) {
     let cx = 0, cy = 0, tx = 0, ty = 0;
-    document.addEventListener("mousemove", (e) => { tx = e.clientX; ty = e.clientY; cursorEl.classList.add("is-visible"); });
+    document.addEventListener("mousemove", (e) => {
+        tx = e.clientX;
+        ty = e.clientY;
+        const overFormControl = e.target && e.target.closest && e.target.closest("select, input, textarea");
+        if (overFormControl) {
+            cursorEl.classList.remove("is-expanded");
+            cursorLabel.textContent = "";
+        }
+        cursorEl.classList.add("is-visible");
+    });
+    document.addEventListener("focusin", (e) => {
+        if (e.target && e.target.matches && e.target.matches("select, input, textarea")) {
+            cursorEl.classList.remove("is-expanded");
+            cursorLabel.textContent = "";
+        }
+    });
     document.addEventListener("mouseleave", () => cursorEl.classList.remove("is-visible"));
     (function loop() { cx += (tx - cx) * 0.18; cy += (ty - cy) * 0.18; cursorEl.style.left = `${cx}px`; cursorEl.style.top = `${cy}px`; requestAnimationFrame(loop); })();
     document.querySelectorAll(".magnetic").forEach((btn) => {
@@ -393,6 +413,7 @@ document.querySelectorAll("[data-drawer-close]").forEach((el) => {
     });
 });
 document.addEventListener("keydown", (e) => { if (e.key === "Escape" && mobileDrawer.classList.contains("is-open")) closeDrawer(); });
+window.addEventListener("resize", () => { if (window.innerWidth > 1040 && mobileDrawer.classList.contains("is-open")) closeDrawer(); });
 
 setCurrency(currentCur);
 setLanguage(currentLang);
@@ -415,6 +436,13 @@ bindCursorTargets();
         if (a.hasAttribute("data-drawer-close")) return;
         a.addEventListener("click", (e) => {
             const hash = a.getAttribute("href");
+            if (hash === "#top" || hash === "#hero") {
+                e.preventDefault();
+                if (lenis) lenis.scrollTo(0, { duration: 0.9 });
+                else window.scrollTo({ top: 0, behavior: "smooth" });
+                history.replaceState(null, "", "#hero");
+                return;
+            }
             const target = hash && hash !== "#" ? document.querySelector(hash) : null;
             if (target) {
                 revealUpToTarget(hash);
