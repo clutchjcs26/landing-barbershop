@@ -16,28 +16,21 @@ const TRANSLATIONS = {
         "header.cta": "Reservar Cadeira ↗",
         "header.ctaMobile": "Reservar no WhatsApp",
         "hero.status": "Talatona & Miramar · Ter–Dom 09h–21h",
-        "hero.title": '<span class="mask-line"><span class="mask-inner">A arte da lâmina,</span></span><span class="mask-line"><span class="mask-inner"><em>precisão em cada</em></span></span><span class="mask-line"><span class="mask-inner">detalhe do corte.</span></span>',
-        "hero.lead": "Um clube masculino desenhado para quem exige fade cirúrgico, toalha quente aromática e pontualidade absoluta — com marcação em 30 segundos no WhatsApp.",
+        "hero.title": '<span class="mask-line"><span class="mask-inner">A arte da lâmina,</span></span><span class="mask-line"><span class="mask-inner"><em>precisão absoluta.</em></span></span>',
+        "hero.lead": "Um clube masculino desenhado para quem exige fade cirúrgico, toalha quente aromática e pontualidade — marcação direta em 30s no WhatsApp.",
         "hero.ctaPrimary": "Reservar Cadeira",
-        "hero.ctaSecondary": "Montar Ritual",
-        "hero.scroll": "Scroll para explorar",
-        "stage.add": "Adicionar ao ritual",
-        "stage.t0": "Fade",
-        "stage.t1": "Barba",
-        "stage.t2": "Executivo",
-        "stage.t3": "Ritual VIP",
-        "marquee.text": "<span>FADE NAVALHADO DE PRECISÃO</span><i>✦</i><span>TOALHA QUENTE &amp; ÓLEO DE ARGÃO</span><i>✦</i><span>CAFÉ EXPRESSO DE CORTESIA</span><i>✦</i><span>HORA MARCADA SEM ESPERA</span><i>✦</i>",
-        "menu.eyebrow": "Carta de Rituais · Seleção Direta",
-        "menu.title": "Seleciona os serviços,<br><em>vê o total ao segundo.</em>",
-        "menu.lead": "Toca em qualquer ritual para adicionar ou remover da tua marcação. O resumo vai pronto para o WhatsApp.",
-        "summary.selected": "Ritual selecionado",
-        "summary.total": "Total estimado",
-        "summary.cta": "Confirmar no WhatsApp →",
-        "manifesto.lines": '<span>SEM PRESSA.</span><span class="serif-line">Lâmina cirúrgica.</span><span>PRESENÇA IMPECÁVEL.</span>',
+        "stage.t0": "Fade Navalhado",
+        "stage.t1": "Barba Terapia",
+        "stage.t2": "Combo Executivo",
+        "stage.t3": "Ritual Vértice VIP",
+        "menu.eyebrow": "Carta de Rituais · Seleção Múltipla",
+        "menu.title": "Constrói o teu ritual,<br><em>o total soma ao toque.</em>",
+        "menu.lead": "Toca em cada serviço para adicionar ou remover da tua sessão. A barra de reserva atualiza automaticamente.",
+        "summary.cta": "Confirmar Ritual →",
         "barbers.eyebrow": "Equipa Residente",
         "barbers.title": "Escolhe o teu <em>Master Barber.</em>",
         "barbers.lead": "Clica num especialista para o pré-selecionar automaticamente na tua reserva.",
-        "club.eyebrow": "O Espaço · Talatona",
+        "club.eyebrow": "O Espaço · Talatona & Miramar",
         "club.title": "Mais do que um corte.<br><em>A tua pausa da semana.</em>",
         "club.p1": "Poltronas em pele italiana, iluminação quente, jazz suave e espresso moído na hora. Cada marcação tem tempo reservado sem filas nem ruído.",
         "club.m1": "Avaliação clientes",
@@ -85,30 +78,23 @@ const TRANSLATIONS = {
         "header.cta": "Reserve Chair ↗",
         "header.ctaMobile": "Book on WhatsApp",
         "hero.status": "Talatona & Miramar · Tue–Sun 09:00–21:00",
-        "hero.title": '<span class="mask-line"><span class="mask-inner">The craft of steel,</span></span><span class="mask-line"><span class="mask-inner"><em>precision in every</em></span></span><span class="mask-line"><span class="mask-inner">millimeter cut.</span></span>',
-        "hero.lead": "A private gentlemen's grooming club built for sharp skin fades, aromatic hot-towel rituals, and zero waiting — bookable in 30 seconds via WhatsApp.",
+        "hero.title": '<span class="mask-line"><span class="mask-inner">The craft of steel,</span></span><span class="mask-line"><span class="mask-inner"><em>surgical precision.</em></span></span>',
+        "hero.lead": "A private gentlemen's grooming club for razor skin fades, aromatic hot-towel rituals, and zero waiting — bookable in 30s on WhatsApp.",
         "hero.ctaPrimary": "Reserve Chair",
-        "hero.ctaSecondary": "Build Ritual",
-        "hero.scroll": "Scroll to explore",
-        "stage.add": "Add to ritual",
-        "stage.t0": "Fade",
-        "stage.t1": "Beard",
-        "stage.t2": "Executive",
-        "stage.t3": "VIP Ritual",
-        "marquee.text": "<span>SURGICAL RAZOR FADE</span><i>✦</i><span>HOT TOWEL &amp; ARGAN OIL</span><i>✦</i><span>COMPLIMENTARY ESPRESSO</span><i>✦</i><span>ZERO-WAIT APPOINTMENTS</span><i>✦</i>",
-        "menu.eyebrow": "Ritual Ledger · Live Selection",
-        "menu.title": "Select your services,<br><em>see the total live.</em>",
-        "menu.lead": "Tap any ritual to add or remove it from your booking. Your summary opens ready to send on WhatsApp.",
-        "summary.selected": "Selected ritual",
-        "summary.total": "Estimated total",
-        "summary.cta": "Confirm on WhatsApp →",
-        "manifesto.lines": '<span>NO RUSH.</span><span class="serif-line">Surgical precision.</span><span>UNMISTAKABLE PRESENCE.</span>',
+        "stage.t0": "Razor Skin Fade",
+        "stage.t1": "Beard Therapy",
+        "stage.t2": "Executive Combo",
+        "stage.t3": "Vértice VIP Ritual",
+        "menu.eyebrow": "Ritual Ledger · Multi-Select",
+        "menu.title": "Build your ritual,<br><em>see the total live.</em>",
+        "menu.lead": "Tap any service to add or remove it from your appointment. Your booking bar updates instantly.",
+        "summary.cta": "Confirm Ritual →",
         "barbers.eyebrow": "Resident Craftsmen",
         "barbers.title": "Choose your <em>Master Barber.</em>",
         "barbers.lead": "Tap a specialist below to pre-select them automatically for your appointment.",
-        "club.eyebrow": "The Club · Talatona",
+        "club.eyebrow": "The Club · Talatona & Miramar",
         "club.title": "More than a haircut.<br><em>Your weekly reset.</em>",
-        "club.p1": "Italian leather chairs, warm lighting, low-fi jazz, and freshly pulled espresso. Every slot is reserved with zero queues and zero noise.",
+        "club.p1": "Italian leather chairs, warm lighting, low-fi jazz, and freshly pulled espresso. Every slot is reserved with zero queues.",
         "club.m1": "Client rating",
         "club.m2": "Wait time",
         "club.m3": "Sterilized tools",
@@ -146,20 +132,20 @@ const TRANSLATIONS = {
     },
 };
 
-const HERO_UNIVERSES = [
-    { id: "fade", word: "PRECISÃO", edge: "#0b0907", center: "#3c2714", accent: "#d4af68", glow: "rgba(212,175,104,0.34)", priceAoa: 6500, dur: "40 min", img: "https://images.unsplash.com/photo-1621605815971-fbc98d665033?auto=format&fit=crop&w=1200&q=82", pt: { idx: "01 / 04 — ASSINATURA", tag: "Mais pedido", title: "Fade Navalhado", desc: "Degradê limpo na navalha, contorno cirúrgico e finalização com pomada mate." }, en: { idx: "01 / 04 — SIGNATURE", tag: "Most requested", title: "Razor Skin Fade", desc: "Clean razor fade, sharp contours, and refined matte styling." } },
-    { id: "barba", word: "TERAPIA", edge: "#100907", center: "#4a2417", accent: "#d9895b", glow: "rgba(217,137,91,0.34)", priceAoa: 5000, dur: "30 min", img: "https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=1200&q=82", pt: { idx: "02 / 04 — RITUAL", tag: "Toalha quente", title: "Barba Terapia", desc: "Toalha quente aromática, navalha de precisão e hidratação com óleo de argão." }, en: { idx: "02 / 04 — RITUAL", tag: "Hot towel", title: "Beard Therapy", desc: "Aromatic hot towel, straight-razor sculpt, and argan oil conditioning." } },
-    { id: "combo-exec", word: "EXECUTIVO", edge: "#0c0a08", center: "#362b1b", accent: "#e5c37f", glow: "rgba(229,195,127,0.34)", priceAoa: 10500, dur: "65 min", img: "https://images.unsplash.com/photo-1585747860715-2ba37e788b70?auto=format&fit=crop&w=1200&q=82", pt: { idx: "03 / 04 — COMBO", tag: "Melhor valor", title: "Combo Executivo", desc: "Fade navalhado + barba terapia + lavagem capilar revigorante num só ritual." }, en: { idx: "03 / 04 — COMBO", tag: "Best value", title: "Executive Combo", desc: "Razor skin fade + hot-towel beard therapy + wash in one seamless session." } },
-    { id: "combo-vip", word: "VÉRTICE", edge: "#070d0a", center: "#1a3428", accent: "#8fc4a0", glow: "rgba(143,196,160,0.32)", priceAoa: 14500, dur: "85 min", img: "https://images.unsplash.com/photo-1517832606299-7ae9b720a186?auto=format&fit=crop&w=1200&q=82", pt: { idx: "04 / 04 — CLUBE VIP", tag: "Experiência total", title: "Ritual Vértice VIP", desc: "Corte + barba terapia + máscara facial purificante + café expresso artesanal." }, en: { idx: "04 / 04 — VIP CLUB", tag: "Full experience", title: "Vértice VIP Ritual", desc: "Cut + beard therapy + purifying black mask + artisanal espresso." } },
+const POSTER_SCENES = [
+    { id: "fade", priceAoa: 6500, img: "https://images.unsplash.com/photo-1621605815971-fbc98d665033?auto=format&fit=crop&w=1600&q=85", pt: { kicker: "01 / 04 · MAIS PEDIDO · 40 MIN", title: "Fade Navalhado", desc: "Degradê limpo na navalha, contorno cirúrgico e finalização mate com hora marcada." }, en: { kicker: "01 / 04 · MOST REQUESTED · 40 MIN", title: "Razor Skin Fade", desc: "Clean razor skin fade, sharp line-up, and matte finish with zero waiting." } },
+    { id: "barba", priceAoa: 5000, img: "https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=1600&q=85", pt: { kicker: "02 / 04 · RITUAL CLÁSSICO · 30 MIN", title: "Barba Terapia", desc: "Toalha quente com eucalipto, alinhamento na navalha e hidratação com óleo de argão." }, en: { kicker: "02 / 04 · CLASSIC RITUAL · 30 MIN", title: "Beard Therapy", desc: "Eucalyptus hot towel, straight-razor sculpt, and pure argan oil conditioning." } },
+    { id: "combo-exec", priceAoa: 10500, img: "https://images.unsplash.com/photo-1585747860715-2ba37e788b70?auto=format&fit=crop&w=1600&q=85", pt: { kicker: "03 / 04 · MELHOR VALOR · 65 MIN", title: "Combo Executivo", desc: "Fade navalhado + barba terapia + lavagem capilar revigorante numa sessão." }, en: { kicker: "03 / 04 · BEST VALUE · 65 MIN", title: "Executive Combo", desc: "Razor skin fade + hot-towel beard therapy + revitalizing wash in one session." } },
+    { id: "combo-vip", priceAoa: 14500, img: "https://images.unsplash.com/photo-1517832606299-7ae9b720a186?auto=format&fit=crop&w=1600&q=85", pt: { kicker: "04 / 04 · CLUBE VIP · 85 MIN", title: "Ritual Vértice VIP", desc: "Corte + barba + máscara purificante + massagem craniana + café expresso." }, en: { kicker: "04 / 04 · VIP CLUB · 85 MIN", title: "Vértice VIP Ritual", desc: "Cut + beard + purifying black mask + scalp massage + artisanal espresso." } },
 ];
 
 const SERVICES = [
-    { id: "fade", num: "01", priceAoa: 6500, dur: "40 min", img: "https://images.unsplash.com/photo-1621605815971-fbc98d665033?auto=format&fit=crop&w=900&q=80", pt: { name: "Fade Navalhado", desc: "Degradê cirúrgico na navalha, contorno limpo e finalização mate." }, en: { name: "Razor Skin Fade", desc: "Surgical razor skin fade, crisp line-up, and matte finish." } },
-    { id: "barba", num: "02", priceAoa: 5000, dur: "30 min", img: "https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=900&q=80", pt: { name: "Barba Terapia", desc: "Toalha quente com eucalipto, alinhamento na navalha e óleo de argão." }, en: { name: "Hot-Towel Beard Therapy", desc: "Eucalyptus hot towel, straight-razor sculpt, and argan oil." } },
-    { id: "combo-exec", num: "03", priceAoa: 10500, dur: "65 min", img: "https://images.unsplash.com/photo-1585747860715-2ba37e788b70?auto=format&fit=crop&w=900&q=80", pt: { name: "Combo Executivo", desc: "Fade navalhado + barba terapia + lavagem capilar de cortesia." }, en: { name: "Executive Combo", desc: "Skin fade + hot-towel beard therapy + revitalizing wash." } },
-    { id: "combo-vip", num: "04", priceAoa: 14500, dur: "85 min", img: "https://images.unsplash.com/photo-1517832606299-7ae9b720a186?auto=format&fit=crop&w=900&q=80", pt: { name: "Ritual Vértice VIP", desc: "Corte + barba + máscara purificante + massagem craniana + expresso." }, en: { name: "Vértice VIP Ritual", desc: "Cut + beard + purifying mask + scalp massage + espresso." } },
-    { id: "sobrancelha", num: "05", priceAoa: 2500, dur: "15 min", img: "https://images.unsplash.com/photo-1595475884562-073c30d45670?auto=format&fit=crop&w=900&q=80", pt: { name: "Design de Sobrancelha", desc: "Limpeza natural e simetria masculina na navalha." }, en: { name: "Eyebrow Sculpt", desc: "Natural razor clean-up for balanced masculine framing." } },
-    { id: "camuflagem", num: "06", priceAoa: 7500, dur: "35 min", img: "https://images.unsplash.com/photo-1621605815971-fbc98d665033?auto=format&fit=crop&w=900&q=80", pt: { name: "Camuflagem de Fios Brancos", desc: "Tonalização subtil de aspeto natural para cabelo ou barba." }, en: { name: "Grey Blending", desc: "Subtle, natural-looking tone blending for hair or beard." } },
+    { id: "fade", num: "01", priceAoa: 6500, dur: "40 min", img: "https://images.unsplash.com/photo-1621605815971-fbc98d665033?auto=format&fit=crop&w=400&q=75", pt: { name: "Fade Navalhado", desc: "Degradê cirúrgico na navalha, contorno limpo e finalização mate." }, en: { name: "Razor Skin Fade", desc: "Surgical razor skin fade, crisp line-up, and matte finish." } },
+    { id: "barba", num: "02", priceAoa: 5000, dur: "30 min", img: "https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=400&q=75", pt: { name: "Barba Terapia", desc: "Toalha quente com eucalipto, alinhamento na navalha e óleo de argão." }, en: { name: "Hot-Towel Beard Therapy", desc: "Eucalyptus hot towel, straight-razor sculpt, and argan oil." } },
+    { id: "combo-exec", num: "03", priceAoa: 10500, dur: "65 min", img: "https://images.unsplash.com/photo-1585747860715-2ba37e788b70?auto=format&fit=crop&w=400&q=75", pt: { name: "Combo Executivo", desc: "Fade navalhado + barba terapia + lavagem capilar de cortesia." }, en: { name: "Executive Combo", desc: "Skin fade + hot-towel beard therapy + revitalizing wash." } },
+    { id: "combo-vip", num: "04", priceAoa: 14500, dur: "85 min", img: "https://images.unsplash.com/photo-1517832606299-7ae9b720a186?auto=format&fit=crop&w=400&q=75", pt: { name: "Ritual Vértice VIP", desc: "Corte + barba + máscara purificante + massagem craniana + expresso." }, en: { name: "Vértice VIP Ritual", desc: "Cut + beard + purifying mask + scalp massage + espresso." } },
+    { id: "sobrancelha", num: "05", priceAoa: 2500, dur: "15 min", img: "https://images.unsplash.com/photo-1595475884562-073c30d45670?auto=format&fit=crop&w=400&q=75", pt: { name: "Design de Sobrancelha", desc: "Limpeza natural e simetria masculina na navalha." }, en: { name: "Eyebrow Sculpt", desc: "Natural razor clean-up for balanced masculine framing." } },
+    { id: "camuflagem", num: "06", priceAoa: 7500, dur: "35 min", img: "https://images.unsplash.com/photo-1621605815971-fbc98d665033?auto=format&fit=crop&w=400&q=75", pt: { name: "Camuflagem de Fios Brancos", desc: "Tonalização subtil de aspeto natural para cabelo ou barba." }, en: { name: "Grey Blending", desc: "Subtle, natural-looking tone blending for hair or beard." } },
 ];
 
 const BARBERS = [
@@ -172,91 +158,55 @@ const params = new URLSearchParams(window.location.search);
 let currentLang = params.get("lang") === "en" ? "en" : "pt";
 let currentCur = CURRENCIES[params.get("cur")?.toUpperCase()] ? params.get("cur").toUpperCase() : "AOA";
 let currentStage = 0;
-let slideSlot = "a";
+let posterSlot = "a";
 let selectedIds = new Set(["fade"]);
 let pickedBarber = "";
-let autoTimer = null;
 let hasInitializedLang = false;
 
-function formatPrice(aoa) {
-    const c = CURRENCIES[currentCur];
-    return c.fmt(aoa * c.rate);
-}
+function formatPrice(aoa) { const c = CURRENCIES[currentCur]; return c.fmt(aoa * c.rate); }
 
 const toastEl = document.getElementById("toast");
 let toastTimer;
-function showToast(msg) {
-    toastEl.textContent = msg;
-    toastEl.classList.add("is-visible");
-    clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => toastEl.classList.remove("is-visible"), 2400);
-}
+function showToast(msg) { toastEl.textContent = msg; toastEl.classList.add("is-visible"); clearTimeout(toastTimer); toastTimer = setTimeout(() => toastEl.classList.remove("is-visible"), 2400); }
 
-/* Hero Universe */
-const rootEl = document.documentElement;
-const giantWordEl = document.getElementById("hero-giant-word");
-function setUniverse(idx, animate = true) {
+/* Poster Scene Switcher */
+function setScene(idx, animate = true) {
     currentStage = idx;
-    const u = HERO_UNIVERSES[idx];
-    const copy = u[currentLang];
-    rootEl.style.setProperty("--hero-edge", u.edge);
-    rootEl.style.setProperty("--hero-center", u.center);
-    rootEl.style.setProperty("--accent", u.accent);
-    rootEl.style.setProperty("--accent-glow", u.glow);
+    const sc = POSTER_SCENES[idx];
+    const copy = sc[currentLang];
+    document.getElementById("poster-kicker").textContent = copy.kicker;
+    document.getElementById("poster-desc").textContent = copy.desc;
+    document.getElementById("poster-add-label").textContent = `+ ${copy.title} · ${formatPrice(sc.priceAoa)}`;
 
-    if (animate && giantWordEl.textContent !== u.word) {
-        giantWordEl.classList.add("is-switching");
-        setTimeout(() => { giantWordEl.textContent = u.word; giantWordEl.classList.remove("is-switching"); }, 180);
-    } else { giantWordEl.textContent = u.word; }
+    document.querySelectorAll("[data-stage-price]").forEach((el) => {
+        const i = Number(el.dataset.stagePrice);
+        el.textContent = formatPrice(POSTER_SCENES[i].priceAoa);
+    });
 
-    document.getElementById("hero-index").textContent = copy.idx;
-    document.getElementById("dossier-tag").textContent = copy.tag;
-    document.getElementById("dossier-dur").textContent = u.dur;
-    document.getElementById("dossier-title").textContent = copy.title;
-    document.getElementById("dossier-desc").textContent = copy.desc;
-    document.getElementById("dossier-price").textContent = formatPrice(u.priceAoa);
-
-    const cur = slideSlot === "a" ? document.getElementById("hero-slide-a") : document.getElementById("hero-slide-b");
-    const next = slideSlot === "a" ? document.getElementById("hero-slide-b") : document.getElementById("hero-slide-a");
-    if (animate && cur.src !== u.img) {
-        next.classList.remove("is-exiting", "is-active");
-        next.src = u.img; next.alt = copy.title; next.removeAttribute("aria-hidden");
-        void next.offsetWidth;
-        cur.classList.remove("is-active"); cur.classList.add("is-exiting"); cur.setAttribute("aria-hidden", "true");
+    const cur = posterSlot === "a" ? document.getElementById("poster-img-a") : document.getElementById("poster-img-b");
+    const next = posterSlot === "a" ? document.getElementById("poster-img-b") : document.getElementById("poster-img-a");
+    if (animate && cur.src !== sc.img) {
+        next.src = sc.img;
+        cur.classList.remove("is-active");
         next.classList.add("is-active");
-        slideSlot = slideSlot === "a" ? "b" : "a";
-    } else { cur.src = u.img; cur.alt = copy.title; }
+        posterSlot = posterSlot === "a" ? "b" : "a";
+    } else { cur.src = sc.img; }
 
-    document.querySelectorAll(".orb-item").forEach((b, i) => {
+    document.querySelectorAll(".v-ritual").forEach((b, i) => {
         b.classList.toggle("is-active", i === idx);
         b.setAttribute("aria-selected", String(i === idx));
     });
 }
-function startAuto() {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    clearInterval(autoTimer);
-    autoTimer = setInterval(() => setUniverse((currentStage + 1) % HERO_UNIVERSES.length, true), 5800);
-}
-document.querySelectorAll(".orb-item").forEach((b) => b.addEventListener("click", () => { setUniverse(Number(b.dataset.stage), true); startAuto(); }));
-document.getElementById("dossier-add").addEventListener("click", () => {
-    const u = HERO_UNIVERSES[currentStage];
-    selectedIds.add(u.id);
+document.querySelectorAll(".v-ritual").forEach((b) => b.addEventListener("click", () => setScene(Number(b.dataset.stage), true)));
+document.getElementById("poster-quick-add").addEventListener("click", () => {
+    const sc = POSTER_SCENES[currentStage];
+    selectedIds.add(sc.id);
     renderLedger();
-    showToast(`${u[currentLang].title} — ${TRANSLATIONS[currentLang].toastAdded}`);
+    showToast(`${sc[currentLang].title} — ${TRANSLATIONS[currentLang].toastAdded}`);
 });
 
-/* Service Ledger */
+/* Full-Width Service Ledger */
 const ledgerEl = document.getElementById("service-ledger");
-const previewFrame = document.getElementById("ledger-preview-frame");
-const previewImg = document.getElementById("ledger-preview-img");
-function updateLedgerPreview(svc) {
-    if (previewImg.src !== svc.img) {
-        previewFrame.classList.add("is-swapping");
-        setTimeout(() => { previewImg.src = svc.img; previewImg.alt = svc[currentLang].name; previewFrame.classList.remove("is-swapping"); }, 130);
-    }
-    document.getElementById("ledger-preview-num").textContent = svc.num;
-    document.getElementById("ledger-preview-dur").textContent = svc.dur;
-}
 function renderLedger() {
     const dict = TRANSLATIONS[currentLang];
     ledgerEl.innerHTML = SERVICES.map((s) => {
@@ -264,15 +214,10 @@ function renderLedger() {
         return `
             <button type="button" class="service-row${sel ? " is-selected" : ""}" data-id="${s.id}" aria-pressed="${sel}" data-cursor="${sel ? "✓" : "+"}">
                 <span class="s-num">${s.num}</span>
-                <span class="s-main">
-                    <h3>${s[currentLang].name}</h3>
-                    <p>${s[currentLang].desc}</p>
-                </span>
+                <img class="s-thumb" src="${s.img}" alt="${s[currentLang].name}" loading="lazy">
+                <span class="s-main"><h3>${s[currentLang].name}</h3><p>${s[currentLang].desc}</p></span>
                 <span class="s-right">
-                    <span class="s-price-col">
-                        <strong class="s-price">${formatPrice(s.priceAoa)}</strong>
-                        <span class="s-dur">${s.dur}</span>
-                    </span>
+                    <span class="s-price-col"><strong class="s-price">${formatPrice(s.priceAoa)}</strong><span class="s-dur">${s.dur}</span></span>
                     <span class="s-check" aria-hidden="true">${sel ? "✓" : "+"}</span>
                 </span>
             </button>
@@ -280,13 +225,14 @@ function renderLedger() {
     }).join("");
 
     ledgerEl.querySelectorAll(".service-row").forEach((row) => {
-        const svc = SERVICES.find((x) => x.id === row.dataset.id);
-        row.addEventListener("mouseenter", () => updateLedgerPreview(svc));
         row.addEventListener("click", () => {
-            if (selectedIds.has(svc.id)) selectedIds.delete(svc.id);
-            else selectedIds.add(svc.id);
-            updateLedgerPreview(svc);
+            const id = row.dataset.id;
+            if (selectedIds.has(id)) selectedIds.delete(id);
+            else selectedIds.add(id);
             renderLedger();
+            if (window.gsap && !reducedMotion) {
+                gsap.fromTo("#summary-total", { scale: 1.18 }, { scale: 1, duration: 0.36, ease: "back.out(2)" });
+            }
         });
     });
 
@@ -301,20 +247,14 @@ function renderLedger() {
     bindCursorTargets();
 }
 
-/* Master Barbers */
 const mastersGrid = document.getElementById("masters-grid");
 function renderBarbers() {
     mastersGrid.innerHTML = BARBERS.map((b) => `
         <button type="button" class="master-card${pickedBarber === b.name ? " is-picked" : ""}" data-barber="${b.name}" data-cursor="ESCOLHER">
             <div class="master-photo"><img src="${b.img}" alt="${b.name}" loading="lazy"></div>
-            <div class="master-info">
-                <span class="master-role">${b[currentLang].role}</span>
-                <h3>${b.name}</h3>
-                <p>${b[currentLang].spec}</p>
-            </div>
+            <div class="master-info"><span class="master-role">${b[currentLang].role}</span><h3>${b.name}</h3><p>${b[currentLang].spec}</p></div>
         </button>
     `).join("");
-
     mastersGrid.querySelectorAll(".master-card").forEach((card) => {
         card.addEventListener("click", () => {
             pickedBarber = card.dataset.barber;
@@ -326,17 +266,9 @@ function renderBarbers() {
     bindCursorTargets();
 }
 
-/* Language & Currency */
 const curDesktop = document.getElementById("currency-select");
 const curMobile = document.getElementById("currency-select-mobile");
-function setCurrency(cur) {
-    if (!CURRENCIES[cur]) return;
-    currentCur = cur;
-    curDesktop.value = cur;
-    curMobile.value = cur;
-    setUniverse(currentStage, false);
-    renderLedger();
-}
+function setCurrency(cur) { if (!CURRENCIES[cur]) return; currentCur = cur; curDesktop.value = cur; curMobile.value = cur; setScene(currentStage, false); renderLedger(); }
 curDesktop.addEventListener("change", () => setCurrency(curDesktop.value));
 curMobile.addEventListener("change", () => setCurrency(curMobile.value));
 
@@ -351,7 +283,7 @@ function setLanguage(lang) {
     document.querySelectorAll("[data-i18n-html]").forEach((el) => { if (dict[el.dataset.i18nHtml]) el.innerHTML = dict[el.dataset.i18nHtml]; });
     document.querySelectorAll("[data-i18n-placeholder]").forEach((el) => { if (dict[el.dataset.i18nPlaceholder]) el.setAttribute("placeholder", dict[el.dataset.i18nPlaceholder]); });
     document.querySelectorAll(".lang-btn").forEach((b) => { b.classList.toggle("is-active", b.dataset.lang === lang); b.setAttribute("aria-pressed", String(b.dataset.lang === lang)); });
-    setUniverse(currentStage, false);
+    setScene(currentStage, false);
     renderLedger();
     renderBarbers();
     revealInView();
@@ -359,7 +291,6 @@ function setLanguage(lang) {
 }
 document.querySelectorAll(".lang-btn").forEach((b) => b.addEventListener("click", () => setLanguage(b.dataset.lang)));
 
-/* Booking Form -> WhatsApp */
 const bookingForm = document.getElementById("booking-form");
 const formStatus = document.getElementById("form-status");
 bookingForm.addEventListener("submit", (e) => {
@@ -377,11 +308,10 @@ bookingForm.addEventListener("submit", (e) => {
     window.open(`https://wa.me/244959863822?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
 });
 
-/* Scroll, Parallax, Cursor & Drawer */
 const progressBar = document.getElementById("scroll-progress");
 const siteHeader = document.getElementById("top");
-const giantLayer = document.getElementById("hero-giant-layer");
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const finePointer = window.matchMedia("(pointer: fine)").matches && !reducedMotion;
 const revealEls = Array.from(document.querySelectorAll(".reveal"));
 function revealInView() {
     const threshold = window.innerHeight * 1.02;
@@ -392,48 +322,40 @@ function revealUpToTarget(hash) {
     const t = document.querySelector(hash);
     if (t) {
         const limitY = t.getBoundingClientRect().top + window.scrollY + window.innerHeight;
-        revealEls.forEach((el) => {
-            const elY = el.getBoundingClientRect().top + window.scrollY;
-            if (elY <= limitY || t.contains(el)) el.classList.add("is-visible");
-        });
+        revealEls.forEach((el) => { if (el.getBoundingClientRect().top + window.scrollY <= limitY || t.contains(el)) el.classList.add("is-visible"); });
     }
     setTimeout(revealInView, 150);
-    setTimeout(revealInView, 500);
+}
+const floatingBar = document.getElementById("floating-ritual-bar");
+const bookingSec = document.getElementById("marcar");
+function updateFloatingBar() {
+    if (!floatingBar) return;
+    const pastHero = window.scrollY > Math.min(340, window.innerHeight * 0.45);
+    const inBooking = bookingSec ? bookingSec.getBoundingClientRect().top < window.innerHeight * 0.72 : false;
+    floatingBar.classList.toggle("is-shown", pastHero && !inBooking);
 }
 window.addEventListener("scroll", () => {
     const st = window.scrollY;
     const max = document.documentElement.scrollHeight - window.innerHeight;
     progressBar.style.width = max > 0 ? `${(st / max) * 100}%` : "0%";
     siteHeader.classList.toggle("is-scrolled", st > 24);
-    if (!reducedMotion && st < window.innerHeight * 1.2) giantLayer.style.transform = `translateY(${st * 0.15}px)`;
-    if (!reducedMotion) {
-        document.querySelectorAll("[data-parallax]").forEach((el) => {
-            const offset = (el.getBoundingClientRect().top - window.innerHeight * 0.5) * (Number(el.dataset.parallax) || 0.05);
-            el.style.transform = `translateY(${offset.toFixed(1)}px)`;
-        });
-    }
+    updateFloatingBar();
     revealInView();
 }, { passive: true });
-
+updateFloatingBar();
 if ("IntersectionObserver" in window && !reducedMotion) {
     const obs = new IntersectionObserver((entries) => entries.forEach((en) => { if (en.isIntersecting) { en.target.classList.add("is-visible"); obs.unobserve(en.target); } }), { threshold: 0.01, rootMargin: "0px 0px 40px 0px" });
     revealEls.forEach((el) => obs.observe(el));
 } else { revealEls.forEach((el) => el.classList.add("is-visible")); }
-document.querySelectorAll('a[href^="#"]').forEach((l) => l.addEventListener("click", () => { if (mobileDrawer.classList.contains("is-open")) closeDrawer(); revealUpToTarget(l.getAttribute("href")); }));
 window.addEventListener("hashchange", () => revealUpToTarget(window.location.hash));
 
-const finePointer = window.matchMedia("(pointer: fine)").matches && !reducedMotion;
 const cursorEl = document.getElementById("custom-cursor");
 const cursorLabel = document.getElementById("cursor-label");
-const visualFrame = document.getElementById("visual-frame");
 if (finePointer) {
     let cx = 0, cy = 0, tx = 0, ty = 0;
     document.addEventListener("mousemove", (e) => { tx = e.clientX; ty = e.clientY; cursorEl.classList.add("is-visible"); });
     document.addEventListener("mouseleave", () => cursorEl.classList.remove("is-visible"));
     (function loop() { cx += (tx - cx) * 0.18; cy += (ty - cy) * 0.18; cursorEl.style.left = `${cx}px`; cursorEl.style.top = `${cy}px`; requestAnimationFrame(loop); })();
-    const heroEl = document.getElementById("hero");
-    heroEl.addEventListener("mousemove", (e) => { const r = heroEl.getBoundingClientRect(); visualFrame.style.transform = `translate3d(${((e.clientX - r.left) / r.width - 0.5) * -14}px, ${((e.clientY - r.top) / r.height - 0.5) * -10}px, 0)`; });
-    heroEl.addEventListener("mouseleave", () => { visualFrame.style.transform = ""; });
     document.querySelectorAll(".magnetic").forEach((btn) => {
         btn.addEventListener("mousemove", (e) => { const r = btn.getBoundingClientRect(); btn.style.transform = `translate(${(e.clientX - (r.left + r.width / 2)) * 0.16}px, ${(e.clientY - (r.top + r.height / 2)) * 0.16}px)`; });
         btn.addEventListener("mouseleave", () => { btn.style.transform = ""; });
@@ -466,10 +388,7 @@ document.querySelectorAll("[data-drawer-close]").forEach((el) => {
             e.preventDefault();
             revealUpToTarget(href);
             const target = document.querySelector(href);
-            if (target) {
-                history.replaceState(null, "", href);
-                requestAnimationFrame(() => target.scrollIntoView({ behavior: "smooth" }));
-            }
+            if (target) { history.replaceState(null, "", href); requestAnimationFrame(() => target.scrollIntoView({ behavior: "smooth" })); }
         }
     });
 });
@@ -478,4 +397,61 @@ document.addEventListener("keydown", (e) => { if (e.key === "Escape" && mobileDr
 setCurrency(currentCur);
 setLanguage(currentLang);
 bindCursorTargets();
-startAuto();
+
+/* GSAP + ScrollTrigger + Lenis Noir Motion Engine */
+(function initVerticeMotion() {
+    if (reducedMotion || !window.gsap) return;
+    gsap.registerPlugin(ScrollTrigger);
+
+    let lenis = null;
+    if (window.Lenis && finePointer) {
+        lenis = new Lenis({ duration: 1.05, easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)), smoothWheel: true });
+        lenis.on("scroll", ScrollTrigger.update);
+        gsap.ticker.add((t) => lenis.raf(t * 1000));
+        gsap.ticker.lagSmoothing(0);
+    }
+
+    document.querySelectorAll('a[href^="#"]').forEach((a) => {
+        if (a.hasAttribute("data-drawer-close")) return;
+        a.addEventListener("click", (e) => {
+            const hash = a.getAttribute("href");
+            const target = hash && hash !== "#" ? document.querySelector(hash) : null;
+            if (target) {
+                revealUpToTarget(hash);
+                if (lenis) { e.preventDefault(); lenis.scrollTo(target, { offset: -64, duration: 0.9 }); history.replaceState(null, "", hash); }
+            }
+        });
+    });
+
+    gsap.to(".poster-img", {
+        yPercent: 10,
+        ease: "none",
+        scrollTrigger: { trigger: "#hero", start: "top top", end: "bottom top", scrub: 0.8 },
+    });
+
+    const clubFrame = document.getElementById("club-wide-frame");
+    if (clubFrame) {
+        gsap.fromTo(clubFrame, { clipPath: "inset(10% 4% 10% 4%)" }, {
+            clipPath: "inset(0% 0% 0% 0%)",
+            ease: "none",
+            scrollTrigger: { trigger: clubFrame, start: "top 88%", end: "top 30%", scrub: 0.8 },
+        });
+        gsap.fromTo(clubFrame.querySelector("img"), { yPercent: -8 }, {
+            yPercent: 8,
+            ease: "none",
+            scrollTrigger: { trigger: clubFrame, start: "top bottom", end: "bottom top", scrub: 0.8 },
+        });
+    }
+
+    document.querySelectorAll("[data-count]").forEach((el) => {
+        const end = Number(el.dataset.count) || 100;
+        const suffix = el.dataset.suffix || "";
+        const obj = { n: 0 };
+        ScrollTrigger.create({
+            trigger: el,
+            start: "top 92%",
+            once: true,
+            onEnter: () => gsap.to(obj, { n: end, duration: 1.1, ease: "power3.out", onUpdate: () => { el.textContent = `${Math.round(obj.n)}${suffix}`; } }),
+        });
+    });
+})();

@@ -84,158 +84,80 @@
     </aside>
 
     <main>
-        <!-- ACT 01: FULL-BLEED COLOR-MORPHING NOIR HERO -->
-        <section class="hero-stage" id="hero">
-            <div class="hero-atmosphere" aria-hidden="true"></div>
-            <div class="hero-gridlines" aria-hidden="true"></div>
-            <div class="hero-giant-layer" id="hero-giant-layer" aria-hidden="true">
-                <span class="hero-giant-word" id="hero-giant-word">PRECISÃO</span>
+        <!-- =========================================================
+             ACT 01: FULL-BLEED NOIR EDITORIAL POSTER HERO (UNIQUE!)
+             ========================================================= -->
+        <section class="poster-hero" id="hero">
+            <div class="poster-backdrop" aria-hidden="true">
+                <img class="poster-img is-active" id="poster-img-a" src="https://images.unsplash.com/photo-1621605815971-fbc98d665033?auto=format&fit=crop&w=1600&q=85" alt="Vértice Barbearia">
+                <img class="poster-img" id="poster-img-b" src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=1600&q=85" alt="">
+                <div class="poster-vignette"></div>
             </div>
 
-            <div class="container hero-shell">
-                <div class="hero-top-meta">
-                    <span class="live-indicator"><i aria-hidden="true"></i><span data-i18n="hero.status">Talatona &amp; Miramar · Ter–Dom 09h–21h</span></span>
-                    <span class="hero-index" id="hero-index">01 / 04 — ASSINATURA</span>
+            <div class="container poster-shell">
+                <div class="poster-top">
+                    <span class="club-pill"><i aria-hidden="true"></i><span data-i18n="hero.status">Talatona &amp; Miramar · Ter–Dom 09h–21h</span></span>
+                    <span class="poster-coords">LUANDA · EST. 2021 · PRIVATE CLUB</span>
                 </div>
 
-                <div class="hero-editorial-grid">
-                    <div class="hero-headline-col">
-                        <h1 class="display-title" data-i18n-html="hero.title">
+                <div class="poster-bottom-grid">
+                    <div class="poster-title-block">
+                        <p class="poster-kicker" id="poster-kicker">01 / 04 · MAIS PEDIDO · 40 MIN</p>
+                        <h1 class="poster-display" data-i18n-html="hero.title">
                             <span class="mask-line"><span class="mask-inner">A arte da lâmina,</span></span>
-                            <span class="mask-line"><span class="mask-inner"><em>precisão em cada</em></span></span>
-                            <span class="mask-line"><span class="mask-inner">detalhe do corte.</span></span>
+                            <span class="mask-line"><span class="mask-inner"><em>precisão absoluta.</em></span></span>
                         </h1>
-                        <p class="hero-statement" data-i18n="hero.lead">
-                            Um clube masculino desenhado para quem exige fade cirúrgico, toalha quente aromática e pontualidade absoluta — com marcação em 30 segundos no WhatsApp.
+                        <p class="poster-sub" id="poster-desc" data-i18n="hero.lead">
+                            Um clube masculino desenhado para quem exige fade cirúrgico, toalha quente aromática e pontualidade — marcação direta em 30s no WhatsApp.
                         </p>
-                        <div class="hero-cta-row">
+                        <div class="poster-actions">
                             <a class="btn btn-gold magnetic" href="#marcar" data-cursor="MARCAR">
                                 <span data-i18n="hero.ctaPrimary">Reservar Cadeira</span>
                                 <span aria-hidden="true">→</span>
                             </a>
-                            <a class="btn btn-editorial magnetic" href="#rituais" data-cursor="MENU" data-i18n="hero.ctaSecondary">Montar Ritual</a>
+                            <button type="button" class="btn btn-editorial magnetic" id="poster-quick-add" data-cursor="+ RITUAL">
+                                <span id="poster-add-label">+ Fade Navalhado · 6.500 Kz</span>
+                            </button>
                         </div>
                     </div>
 
-                    <div class="hero-visual-col">
-                        <div class="visual-frame" id="visual-frame" data-cursor="RITUAL">
-                            <img class="hero-slide is-active" id="hero-slide-a" src="https://images.unsplash.com/photo-1621605815971-fbc98d665033?auto=format&fit=crop&w=1200&q=82" alt="Fade navalhado de precisão na Vértice Barbearia">
-                            <img class="hero-slide" id="hero-slide-b" src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=1200&q=82" alt="" aria-hidden="true">
-                            <div class="visual-frame-vignette" aria-hidden="true"></div>
-                        </div>
-
-                        <aside class="hero-dossier" aria-label="Destaque do ritual">
-                            <div class="dossier-meta">
-                                <span id="dossier-tag">Mais pedido</span>
-                                <span id="dossier-dur">40 min</span>
-                            </div>
-                            <h2 id="dossier-title">Fade Navalhado</h2>
-                            <p id="dossier-desc">Degradê limpo na navalha, contorno cirúrgico e finalização com pomada mate.</p>
-                            <div class="dossier-foot">
-                                <strong class="dossier-price" id="dossier-price">6.500 Kz</strong>
-                                <button type="button" class="dossier-cta" id="dossier-add" data-cursor="+ ADICIONAR">
-                                    <span data-i18n="stage.add">Adicionar ao ritual</span>
-                                    <span aria-hidden="true">+</span>
-                                </button>
-                            </div>
-                        </aside>
-                    </div>
-                </div>
-
-                <div class="universe-bar">
-                    <div class="orb-switcher" role="tablist" aria-label="Explorar rituais">
-                        <button type="button" class="orb-item is-active" role="tab" aria-selected="true" data-stage="0">
-                            <span class="orb-thumb"><img src="https://images.unsplash.com/photo-1621605815971-fbc98d665033?auto=format&fit=crop&w=240&q=75" alt=""></span>
-                            <span class="orb-meta"><small>01</small><strong data-i18n="stage.t0">Fade</strong></span>
+                    <!-- Vertical Editorial Ritual Index (No horizontal orb dock!) -->
+                    <nav class="vertical-ritual-index" role="tablist" aria-label="Rituais assinatura">
+                        <button type="button" class="v-ritual is-active" role="tab" aria-selected="true" data-stage="0">
+                            <span>01</span><strong data-i18n="stage.t0">Fade Navalhado</strong><em data-stage-price="0">6.500 Kz</em>
                         </button>
-                        <button type="button" class="orb-item" role="tab" aria-selected="false" data-stage="1">
-                            <span class="orb-thumb"><img src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=240&q=75" alt=""></span>
-                            <span class="orb-meta"><small>02</small><strong data-i18n="stage.t1">Barba</strong></span>
+                        <button type="button" class="v-ritual" role="tab" aria-selected="false" data-stage="1">
+                            <span>02</span><strong data-i18n="stage.t1">Barba Terapia</strong><em data-stage-price="1">5.000 Kz</em>
                         </button>
-                        <button type="button" class="orb-item" role="tab" aria-selected="false" data-stage="2">
-                            <span class="orb-thumb"><img src="https://images.unsplash.com/photo-1585747860715-2ba37e788b70?auto=format&fit=crop&w=240&q=75" alt=""></span>
-                            <span class="orb-meta"><small>03</small><strong data-i18n="stage.t2">Executivo</strong></span>
+                        <button type="button" class="v-ritual" role="tab" aria-selected="false" data-stage="2">
+                            <span>03</span><strong data-i18n="stage.t2">Combo Executivo</strong><em data-stage-price="2">10.500 Kz</em>
                         </button>
-                        <button type="button" class="orb-item" role="tab" aria-selected="false" data-stage="3">
-                            <span class="orb-thumb"><img src="https://images.unsplash.com/photo-1517832606299-7ae9b720a186?auto=format&fit=crop&w=240&q=75" alt=""></span>
-                            <span class="orb-meta"><small>04</small><strong data-i18n="stage.t3">Ritual VIP</strong></span>
+                        <button type="button" class="v-ritual" role="tab" aria-selected="false" data-stage="3">
+                            <span>04</span><strong data-i18n="stage.t3">Ritual Vértice VIP</strong><em data-stage-price="3">14.500 Kz</em>
                         </button>
-                    </div>
-                    <div class="scroll-cue" aria-hidden="true">
-                        <span data-i18n="hero.scroll">Scroll para explorar</span>
-                        <span class="scroll-line"></span>
-                    </div>
+                    </nav>
                 </div>
             </div>
         </section>
 
-        <!-- KINETIC MARQUEE -->
-        <section class="marquee-band" aria-label="Padrão Vértice">
-            <div class="marquee-track">
-                <div class="marquee-group" data-i18n-html="marquee.text">
-                    <span>FADE NAVALHADO DE PRECISÃO</span><i>✦</i>
-                    <span>TOALHA QUENTE &amp; ÓLEO DE ARGÃO</span><i>✦</i>
-                    <span>CAFÉ EXPRESSO DE CORTESIA</span><i>✦</i>
-                    <span>HORA MARCADA SEM ESPERA</span><i>✦</i>
-                </div>
-                <div class="marquee-group" aria-hidden="true" data-i18n-html="marquee.text">
-                    <span>FADE NAVALHADO DE PRECISÃO</span><i>✦</i>
-                    <span>TOALHA QUENTE &amp; ÓLEO DE ARGÃO</span><i>✦</i>
-                    <span>CAFÉ EXPRESSO DE CORTESIA</span><i>✦</i>
-                    <span>HORA MARCADA SEM ESPERA</span><i>✦</i>
-                </div>
-            </div>
-        </section>
-
-        <!-- ACT 02: INTERACTIVE SERVICE LEDGER + LIVE BOOKING CALCULATOR -->
+        <!-- ACT 02: FULL-WIDTH EDITORIAL SERVICE LEDGER (NO SIDEBAR, FLOATING BOOKING BAR) -->
         <section class="ledger-section" id="rituais">
             <div class="container">
-                <div class="section-head reveal">
+                <div class="ledger-header reveal">
                     <div>
-                        <p class="eyebrow" data-i18n="menu.eyebrow">Carta de Rituais · Seleção Direta</p>
-                        <h2 data-i18n-html="menu.title">Seleciona os serviços,<br><em>vê o total ao segundo.</em></h2>
+                        <p class="eyebrow" data-i18n="menu.eyebrow">Carta de Rituais · Seleção Múltipla</p>
+                        <h2 data-i18n-html="menu.title">Constrói o teu ritual,<br><em>o total soma ao toque.</em></h2>
                     </div>
-                    <p class="head-note" data-i18n="menu.lead">Toca em qualquer ritual para adicionar ou remover da tua marcação. O resumo vai pronto para o WhatsApp.</p>
+                    <p class="head-note" data-i18n="menu.lead">Toca em cada serviço para adicionar ou remover da tua sessão. A barra de reserva atualiza automaticamente.</p>
                 </div>
 
-                <div class="ledger-split">
-                    <div class="ledger-preview-col">
-                        <div class="ledger-sticky">
-                            <div class="preview-frame" id="ledger-preview-frame">
-                                <img id="ledger-preview-img" src="https://images.unsplash.com/photo-1621605815971-fbc98d665033?auto=format&fit=crop&w=900&q=82" alt="Pré-visualização do serviço">
-                                <div class="preview-overlay">
-                                    <span id="ledger-preview-num">01</span>
-                                    <span id="ledger-preview-dur">40 min</span>
-                                </div>
-                            </div>
-                            <div class="ledger-summary-box">
-                                <div class="summary-top">
-                                    <span data-i18n="summary.selected">Ritual selecionado</span>
-                                    <strong id="summary-count">1 serviço</strong>
-                                </div>
-                                <div class="summary-total-row">
-                                    <span data-i18n="summary.total">Total estimado</span>
-                                    <strong class="summary-price" id="summary-total">6.500 Kz</strong>
-                                </div>
-                                <a class="btn btn-gold btn-block" href="#marcar" data-i18n="summary.cta">Confirmar no WhatsApp →</a>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="ledger-list" id="service-ledger"></div>
-                </div>
+                <div class="ledger-full-list" id="service-ledger"></div>
             </div>
         </section>
 
-        <!-- ACT 03: MANIFESTO + MASTER BARBERS ASYMMETRIC SPREAD -->
+        <!-- ACT 03: MASTER BARBERS PORTRAIT GALLERY (CLIP-PATH GRAYSCALE -> GOLD REVEALS) -->
         <section class="masters-section" id="mestres">
             <div class="container">
-                <div class="manifesto-type reveal" data-i18n-html="manifesto.lines">
-                    <span>SEM PRESSA.</span>
-                    <span class="serif-line">Lâmina cirúrgica.</span>
-                    <span>PRESENÇA IMPECÁVEL.</span>
-                </div>
-
                 <div class="section-head reveal">
                     <div>
                         <p class="eyebrow" data-i18n="barbers.eyebrow">Equipa Residente</p>
@@ -248,35 +170,32 @@
             </div>
         </section>
 
-        <!-- ACT 04: OVERLAPPING CLUB ATMOSPHERE SPREAD -->
+        <!-- ACT 04: SCRUBBED CLIP-PATH CLUB GALLERY + ANIMATED METRICS -->
         <section class="club-section" id="clube">
-            <div class="container club-grid">
-                <div class="club-visual reveal">
-                    <div class="club-photo-main" data-parallax="0.06">
-                        <img src="https://images.unsplash.com/photo-1585747860715-2ba37e788b70?auto=format&fit=crop&w=1200&q=82" alt="Interior escuro e sofisticado da Vértice Barbearia" loading="lazy">
-                    </div>
-                    <div class="club-photo-inset" data-parallax="-0.05">
-                        <img src="https://images.unsplash.com/photo-1595475884562-073c30d45670?auto=format&fit=crop&w=700&q=80" alt="Acabamento com precisão" loading="lazy">
-                    </div>
+            <div class="container">
+                <div class="club-wide-frame clip-reveal" id="club-wide-frame">
+                    <img src="https://images.unsplash.com/photo-1585747860715-2ba37e788b70?auto=format&fit=crop&w=1500&q=85" alt="Interior escuro e sofisticado da Vértice Barbearia" loading="lazy">
                 </div>
 
-                <div class="club-copy reveal">
-                    <p class="eyebrow" data-i18n="club.eyebrow">O Espaço · Talatona</p>
-                    <h2 data-i18n-html="club.title">Mais do que um corte.<br><em>A tua pausa da semana.</em></h2>
-                    <p data-i18n="club.p1">Poltronas em pele italiana, iluminação quente, jazz suave e espresso moído na hora. Cada marcação tem tempo reservado sem filas nem ruído.</p>
-                    <div class="club-metrics">
+                <div class="club-bottom-grid">
+                    <div class="club-copy reveal">
+                        <p class="eyebrow" data-i18n="club.eyebrow">O Espaço · Talatona &amp; Miramar</p>
+                        <h2 data-i18n-html="club.title">Mais do que um corte.<br><em>A tua pausa da semana.</em></h2>
+                        <p data-i18n="club.p1">Poltronas em pele italiana, iluminação quente, jazz suave e espresso moído na hora. Cada marcação tem tempo reservado sem filas nem ruído.</p>
+                    </div>
+                    <div class="club-metrics reveal">
                         <div><strong>4.9★</strong><span data-i18n="club.m1">Avaliação clientes</span></div>
                         <div><strong>0 min</strong><span data-i18n="club.m2">Tempo de espera</span></div>
-                        <div><strong>100%</strong><span data-i18n="club.m3">Esterilizado</span></div>
+                        <div><strong data-count="100" data-suffix="%">100%</strong><span data-i18n="club.m3">Esterilizado</span></div>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- ACT 05: FULL-BLEED LE CERCLE GLASSMORPHISM BOOKING ATELIER -->
+        <!-- ACT 05: DARK-BRASS BOOKING ATELIER -->
         <section class="booking-atelier" id="marcar">
             <div class="atelier-bg" aria-hidden="true">
-                <img src="https://images.unsplash.com/photo-1585747860715-2ba37e788b70?auto=format&fit=crop&w=1400&q=82" alt="" data-parallax="0.05">
+                <img src="https://images.unsplash.com/photo-1595475884562-073c30d45670?auto=format&fit=crop&w=1400&q=82" alt="">
                 <div class="atelier-scrim"></div>
             </div>
 
@@ -349,6 +268,15 @@
         </section>
     </main>
 
+    <!-- Floating Bottom Ritual Bar (Unique to Vértice!) -->
+    <div class="floating-ritual-bar" id="floating-ritual-bar" aria-live="polite">
+        <div class="frb-info">
+            <span id="summary-count">1 serviço</span>
+            <strong id="summary-total">6.500 Kz</strong>
+        </div>
+        <a class="btn btn-gold frb-btn" href="#marcar" data-i18n="summary.cta">Confirmar Ritual →</a>
+    </div>
+
     <footer class="site-footer">
         <div class="container footer-inner">
             <span><strong>Vértice Barbearia</strong> · Talatona &amp; Miramar, Luanda</span>
@@ -357,6 +285,9 @@
     </footer>
 
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
-    <script src="script.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js" defer></script>
+    <script src="script.js" defer></script>
 </body>
 </html>
